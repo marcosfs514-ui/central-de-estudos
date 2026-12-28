@@ -3,103 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Central de Estudo</title>
+    <title>Central de Estudo — BNB FGV</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        :root {
+            --brand: #7C1D2E;
+            --brand-hover: #631624;
+            --brand-soft: #FDF2F4;
+            --brand-border: #F2CCD4;
+        }
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #0f172a;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+            -webkit-font-smoothing: antialiased;
         }
         .tabular-nums { font-variant-numeric: tabular-nums; }
 
-        /* Paleta de Camadas (Discreta e limpa) */
-        .camada-1 { background-color: #fffbeb; color: #b45309; border-color: #fde68a; }
-        .camada-2 { background-color: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
-        .camada-3 { background-color: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+        /* Camadas */
+        .camada-1 { background-color: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+        .camada-2 { background-color: #F0F9FF; color: #0369A1; border-color: #BAE6FD; }
+        .camada-3 { background-color: #ECFDF5; color: #047857; border-color: #A7F3D0; }
 
-        /* Status de ação */
-        .status-sucesso { color: #15803d; }
-        .status-alerta { color: #dc2626; font-weight: 600; }
-        .status-neutro { color: #64748b; }
+        /* Status */
+        .status-sucesso { color: #047857; }
+        .status-alerta { color: #BE123C; font-weight: 600; }
+        .status-neutro { color: #64748B; }
 
-        /* Scrollbar discreta */
+        /* Botões de marca */
+        .btn-brand { background-color: var(--brand); color: #fff; }
+        .btn-brand:hover { background-color: var(--brand-hover); }
+
+        /* Scrollbar minimalista */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
 
         /* Navegação */
-        .nav-active {
-            background-color: #f1f5f9;
-            color: #0f172a;
-            font-weight: 600;
-            box-shadow: inset 3px 0 0 #2563eb;
-        }
         .nav-item { transition: all 0.15s ease; }
-        .nav-item:hover:not(.nav-active) { background-color: #f8fafc; color: #0f172a; }
-        .mobile-nav-active { color: #2563eb; font-weight: 600; }
+        .nav-item:hover:not(.nav-active) { background-color: #F1F5F9; color: #0F172A; }
+        .nav-active {
+            background-color: var(--brand-soft);
+            color: var(--brand);
+            font-weight: 600;
+        }
+        .mobile-nav-active { color: var(--brand); font-weight: 600; }
 
-        /* Botões de Confiança */
+        /* Confiança */
         .btn-conf-active { border-width: 2px; }
-        .btn-conf-1.btn-conf-active { border-color: #ef4444; background-color: #fef2f2; color: #b91c1c; }
-        .btn-conf-2.btn-conf-active { border-color: #f59e0b; background-color: #fffbeb; color: #b45309; }
-        .btn-conf-3.btn-conf-active { border-color: #22c55e; background-color: #f0fdf4; color: #15803d; }
+        .btn-conf-1.btn-conf-active { border-color: #E11D48; background-color: #FFF1F2; color: #BE123C; }
+        .btn-conf-2.btn-conf-active { border-color: #D97706; background-color: #FFFBEB; color: #B45309; }
+        .btn-conf-3.btn-conf-active { border-color: #059669; background-color: #ECFDF5; color: #047857; }
 
-        /* Transições de abas */
-        .tab-content { display: none; animation: fadeIn 0.2s ease; }
+        /* Abas */
+        .tab-content { display: none; animation: fadeIn 0.18s ease-out; }
         .tab-content.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
-<body class="h-screen flex flex-col md:flex-row overflow-hidden bg-slate-50">
+<body class="h-screen flex flex-col md:flex-row overflow-hidden bg-[#F8FAFC]">
 
     <!-- Sidebar Desktop -->
-    <aside class="hidden md:flex flex-col w-64 bg-white border-r border-slate-200 h-full z-10 shrink-0">
-        <div class="p-5 border-b border-slate-100 flex items-center gap-3">
-            <div class="bg-blue-600 p-2 rounded-lg shrink-0">
-                <i data-lucide="book-open" class="w-5 h-5 text-white"></i>
+    <aside class="hidden md:flex flex-col w-[260px] bg-white border-r border-slate-200 h-full z-10 shrink-0">
+        <div class="px-5 py-5 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl btn-brand flex items-center justify-center shrink-0 shadow-sm">
+                <i data-lucide="compass" class="w-5 h-5 text-white"></i>
             </div>
             <div>
-                <h1 class="text-base font-bold text-slate-900 leading-tight">Central de Estudo</h1>
-                <p class="text-[11px] text-slate-400 font-medium">Aferição &amp; Ciclo FGV</p>
+                <h1 class="text-[15px] font-bold text-slate-900 tracking-tight leading-none">Central FGV</h1>
+                <p class="text-[11px] text-slate-400 font-medium mt-1">BNB &bull; Aferição &amp; Ciclo</p>
             </div>
         </div>
 
-        <div class="px-4 py-4 border-b border-slate-100">
-            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5 px-1">Sessão Atual</p>
-            <button onclick="abrirModalSessoes()" class="w-full flex items-center justify-between bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 hover:bg-slate-100 transition text-left">
-                <span id="label-objetivo-desktop" class="text-sm font-semibold text-slate-800 truncate">Carregando...</span>
+        <div class="px-4 pb-4">
+            <button onclick="abrirModalSessoes()" class="w-full flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 hover:bg-slate-100 hover:border-slate-300 transition text-left">
+                <div class="min-w-0">
+                    <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Sessão ativa</p>
+                    <p id="label-objetivo-desktop" class="text-[13px] font-semibold text-slate-800 truncate mt-0.5">Carregando...</p>
+                </div>
                 <i data-lucide="chevrons-up-down" class="w-4 h-4 text-slate-400 shrink-0 ml-2"></i>
             </button>
         </div>
 
-        <nav class="flex-1 py-3 px-2 space-y-1 overflow-y-auto">
-            <button onclick="switchTab('conteudos')" id="nav-conteudos" class="nav-item nav-active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-500 text-left">
-                <i data-lucide="library" class="w-4 h-4"></i> Conteúdos
+        <nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+            <button onclick="switchTab('desempenho')" id="nav-desempenho" class="nav-item nav-active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-slate-500 text-left">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
             </button>
-            <button onclick="switchTab('desempenho')" id="nav-desempenho" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-500 text-left">
-                <i data-lucide="bar-chart-2" class="w-4 h-4"></i> Dashboard
-            </button>
-            <button onclick="switchTab('ciclo')" id="nav-ciclo" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-500 text-left">
+            <button onclick="switchTab('ciclo')" id="nav-ciclo" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-slate-500 text-left">
                 <i data-lucide="refresh-cw" class="w-4 h-4"></i> Ciclo de Estudo
             </button>
-            <button onclick="switchTab('erros')" id="nav-erros" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-slate-500 text-left">
+            <button onclick="switchTab('conteudos')" id="nav-conteudos" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-slate-500 text-left">
+                <i data-lucide="library" class="w-4 h-4"></i> Conteúdos
+            </button>
+            <button onclick="switchTab('erros')" id="nav-erros" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] text-slate-500 text-left">
                 <span class="flex items-center gap-3"><i data-lucide="book-x" class="w-4 h-4"></i> Caderno de Erros</span>
-                <span id="badge-erros-desktop" class="hidden text-[10px] font-bold bg-red-50 text-red-600 border border-red-100 px-1.5 py-0.5 rounded-full tabular-nums">0</span>
+                <span id="badge-erros-desktop" class="hidden text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 px-1.5 py-0.5 rounded-full tabular-nums">0</span>
             </button>
         </nav>
 
-        <div class="p-3 border-t border-slate-100 bg-slate-50/70 space-y-2 shrink-0">
-            <div id="cloud-status" class="flex items-center justify-center gap-2 text-xs font-medium px-2.5 py-2 rounded-lg bg-white border border-slate-200 text-slate-500">
-                <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin text-blue-500"></i> Sincronizando...
+        <div class="p-4 border-t border-slate-100 space-y-2.5 shrink-0">
+            <div id="cloud-status" class="flex items-center justify-center gap-2 text-xs font-medium px-2.5 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-500">
+                <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin text-slate-400"></i> Conectando...
             </div>
             <div class="flex gap-2">
-                <button onclick="exportarBackup()" class="flex-1 text-[11px] font-semibold flex items-center justify-center gap-1.5 bg-white border border-slate-200 hover:bg-slate-100 py-1.5 rounded-lg text-slate-600 transition" title="Exportar Backup JSON">
+                <button onclick="exportarBackup()" class="flex-1 text-[11px] font-semibold flex items-center justify-center gap-1.5 bg-white border border-slate-200 hover:bg-slate-50 py-1.5 rounded-lg text-slate-600 transition">
                     <i data-lucide="download" class="w-3.5 h-3.5"></i> Backup
                 </button>
-                <label class="flex-1 text-[11px] font-semibold flex items-center justify-center gap-1.5 bg-white border border-slate-200 hover:bg-slate-100 py-1.5 rounded-lg text-slate-600 transition cursor-pointer" title="Importar Backup JSON">
+                <label class="flex-1 text-[11px] font-semibold flex items-center justify-center gap-1.5 bg-white border border-slate-200 hover:bg-slate-50 py-1.5 rounded-lg text-slate-600 transition cursor-pointer">
                     <i data-lucide="upload" class="w-3.5 h-3.5"></i> Restaurar
                     <input type="file" accept=".json" class="hidden" onchange="importarBackup(event)">
                 </label>
@@ -109,147 +121,173 @@
 
     <!-- Mobile Header -->
     <header class="md:hidden flex justify-between items-center bg-white border-b border-slate-200 px-4 py-3 shrink-0 z-10">
-        <div class="flex items-center gap-2">
-            <div class="bg-blue-600 p-1.5 rounded-lg"><i data-lucide="book-open" class="w-4 h-4 text-white"></i></div>
-            <h1 class="text-sm font-bold text-slate-900">Central de Estudo</h1>
+        <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-lg btn-brand flex items-center justify-center">
+                <i data-lucide="compass" class="w-4 h-4 text-white"></i>
+            </div>
+            <h1 class="text-sm font-bold text-slate-900">Central FGV</h1>
         </div>
         <div class="flex items-center gap-2.5">
-            <button onclick="abrirModalSessoes()" id="label-objetivo-mobile" class="text-[11px] font-semibold bg-slate-100 px-2.5 py-1 rounded-md text-slate-700 border border-slate-200 truncate max-w-[120px]">...</button>
-            <div id="cloud-status-mobile"><i data-lucide="loader-2" class="w-4 h-4 animate-spin text-blue-500"></i></div>
+            <button onclick="abrirModalSessoes()" id="label-objetivo-mobile" class="text-[11px] font-semibold bg-slate-100 px-2.5 py-1 rounded-lg text-slate-700 border border-slate-200 truncate max-w-[120px]">...</button>
+            <div id="cloud-status-mobile"><i data-lucide="loader-2" class="w-4 h-4 animate-spin text-slate-400"></i></div>
         </div>
     </header>
 
-    <!-- Main Content Area -->
+    <!-- Main Content -->
     <main class="flex-1 overflow-y-auto relative">
 
-        <!-- ABA: CONTEÚDOS -->
-        <section id="tab-conteudos" class="tab-content active p-4 md:p-8 max-w-5xl mx-auto space-y-6 pb-24 md:pb-10">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- ABA: DASHBOARD -->
+        <section id="tab-desempenho" class="tab-content active p-4 md:p-8 lg:p-10 max-w-5xl mx-auto space-y-6 pb-24 md:pb-12">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                    <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Estrutura de Conteúdos</h2>
-                    <p class="text-sm text-slate-500 mt-0.5">Gerencie disciplinas, assuntos e aferições por camadas (C1, C2 e C3).</p>
-                </div>
-                <button onclick="adicionarDisciplina()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition shadow-sm shrink-0">
-                    <i data-lucide="plus" class="w-4 h-4"></i> Nova Disciplina
-                </button>
-            </div>
-            <div id="lista-disciplinas" class="space-y-3"></div>
-        </section>
-
-        <!-- ABA: DASHBOARD / DESEMPENHO -->
-        <section id="tab-desempenho" class="tab-content p-4 md:p-8 max-w-5xl mx-auto space-y-6 pb-24 md:pb-10">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Dashboard de Desempenho</h2>
-                    <p class="text-sm text-slate-500 mt-0.5">Acompanhe sua evolução global e detalhada por disciplina.</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Visão geral</p>
+                    <h2 class="text-2xl font-bold text-slate-900 tracking-tight mt-0.5">Dashboard de Desempenho</h2>
                 </div>
                 <div class="flex items-center gap-2">
-                    <select id="filtro-dash-disc" onchange="atualizarTela()" class="bg-white border border-slate-200 text-slate-700 text-sm font-medium rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select id="filtro-dash-disc" onchange="atualizarTela()" class="bg-white border border-slate-200 text-slate-700 text-sm font-medium rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-slate-200">
                         <option value="todas">Todas as disciplinas</option>
                     </select>
                 </div>
             </div>
 
-            <!-- KPIs Globais -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-                <div class="bg-white p-5 rounded-xl border border-slate-200">
-                    <p class="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">Questões Feitas</p>
-                    <p id="kpi-total" class="text-3xl font-bold text-slate-900 mt-1 tabular-nums">0</p>
+            <!-- KPIs -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <p class="text-xs font-medium text-slate-500">Questões feitas</p>
+                    <p id="kpi-total" class="text-3xl font-bold text-slate-900 mt-2 tabular-nums">0</p>
                 </div>
-                <div class="bg-white p-5 rounded-xl border border-slate-200">
-                    <p class="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">Taxa de Acerto</p>
-                    <p id="kpi-percent" class="text-3xl font-bold text-blue-600 mt-1 tabular-nums">0%</p>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <p class="text-xs font-medium text-slate-500">Acerto global</p>
+                    <p id="kpi-percent" class="text-3xl font-bold text-[#7C1D2E] mt-2 tabular-nums">0%</p>
                 </div>
-                <div class="bg-white p-5 rounded-xl border border-slate-200">
-                    <p class="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">Assuntos na C3</p>
-                    <p id="kpi-c3" class="text-3xl font-bold text-emerald-600 mt-1 tabular-nums">0</p>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <p class="text-xs font-medium text-slate-500">Assuntos na C3</p>
+                    <p id="kpi-c3" class="text-3xl font-bold text-emerald-700 mt-2 tabular-nums">0</p>
                 </div>
-                <div class="bg-white p-5 rounded-xl border border-slate-200">
-                    <p class="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">Em Alerta</p>
-                    <p id="kpi-alerta" class="text-3xl font-bold text-red-600 mt-1 tabular-nums">0</p>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <p class="text-xs font-medium text-slate-500">Em alerta</p>
+                    <p id="kpi-alerta" class="text-3xl font-bold text-rose-600 mt-2 tabular-nums">0</p>
                 </div>
+            </div>
+
+            <!-- Atalho Próximo Bloco do Ciclo -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-[#FDF2F4] border border-[#F2CCD4] flex items-center justify-center shrink-0">
+                        <i data-lucide="play-circle" class="w-5 h-5 text-[#7C1D2E]"></i>
+                    </div>
+                    <div>
+                        <p id="dash-ciclo-label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Próximo bloco do ciclo</p>
+                        <p id="dash-ciclo-materia" class="text-base font-bold text-slate-900 mt-0.5">Conhecimentos Bancários</p>
+                    </div>
+                </div>
+                <button onclick="switchTab('ciclo')" class="btn-brand px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition shrink-0">
+                    Ir para o Ciclo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
             </div>
 
             <!-- Desempenho por Disciplina -->
             <div>
                 <div class="flex items-center justify-between mb-3">
-                    <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider">Desempenho por Disciplina</h3>
-                    <span class="text-xs text-slate-400">Meta FGV: &ge;75% C1 &bull; &ge;85% C2 &bull; &gt;90% C3</span>
+                    <h3 class="text-sm font-semibold text-slate-800">Desempenho por Disciplina</h3>
+                    <span class="text-xs text-slate-400 hidden sm:inline">C1 &ge;75% &bull; C2 &ge;85% &bull; C3 &gt;90%</span>
                 </div>
                 <div id="desempenho-detalhado" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </div>
 
             <!-- Detalhamento dos Assuntos da Disciplina Filtrada -->
             <div id="container-assuntos-dash" class="hidden">
-                <h3 id="titulo-assuntos-dash" class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3">Assuntos da Disciplina</h3>
-                <div id="lista-assuntos-dash" class="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100 overflow-hidden"></div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 id="titulo-assuntos-dash" class="text-sm font-semibold text-slate-800">Assuntos da Disciplina</h3>
+                    <button onclick="document.getElementById('filtro-dash-disc').value='todas'; atualizarTela();" class="text-xs font-medium text-[#7C1D2E] hover:underline">Ver todas</button>
+                </div>
+                <div id="lista-assuntos-dash" class="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 overflow-hidden"></div>
             </div>
         </section>
 
-        <!-- ABA: CICLO DE ESTUDO (ALEXANDRE MEIRELLES) -->
-        <section id="tab-ciclo" class="tab-content p-4 md:p-8 max-w-5xl mx-auto space-y-6 pb-24 md:pb-10">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- ABA: CICLO DE ESTUDO (CONFIGURÁVEL) -->
+        <section id="tab-ciclo" class="tab-content p-4 md:p-8 lg:p-10 max-w-5xl mx-auto space-y-6 pb-24 md:pb-12">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                    <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Ciclo de Estudo</h2>
-                    <p class="text-sm text-slate-500 mt-0.5">Método Alexandre Meirelles &bull; 9 Blocos (13h00 por volta).</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Método Alexandre Meirelles</p>
+                    <h2 class="text-2xl font-bold text-slate-900 tracking-tight mt-0.5">Ciclo de Estudo</h2>
                 </div>
-                <div class="flex items-center gap-2">
-                    <span class="text-xs font-semibold bg-white border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg tabular-nums">
-                        Voltas concluídas: <strong id="ciclo-voltas" class="text-slate-900">0</strong>
+                <div class="flex items-center gap-2.5">
+                    <span class="text-xs font-semibold bg-white border border-slate-200 text-slate-600 px-3 py-2 rounded-xl tabular-nums">
+                        Voltas: <strong id="ciclo-voltas" class="text-slate-900">0</strong>
                     </span>
+                    <button onclick="abrirModalConfigCiclo()" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition">
+                        <i data-lucide="settings-2" class="w-4 h-4"></i> Configurar Ciclo
+                    </button>
                 </div>
             </div>
 
-            <!-- Bloco Atual + Cronômetro -->
-            <div class="bg-white border border-slate-200 rounded-xl p-5 md:p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <!-- Card Bloco Atual + Cronômetro -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div>
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600 mb-1" id="ciclo-bloco-num">Bloco 01 de 09</p>
-                    <h3 class="text-xl md:text-2xl font-bold text-slate-900" id="ciclo-bloco-materia">Conhecimentos Bancários</h3>
-                    <p class="text-sm text-slate-500 mt-1" id="ciclo-bloco-meta">Duração sugerida: 1h30 &bull; Foco em FNE, BNB e questões</p>
+                    <span id="ciclo-bloco-num" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FDF2F4] text-[#7C1D2E] border border-[#F2CCD4]">Bloco 01 de 09</span>
+                    <h3 id="ciclo-bloco-materia" class="text-2xl font-bold text-slate-900 mt-3 tracking-tight">Conhecimentos Bancários</h3>
+                    <p id="ciclo-bloco-meta" class="text-sm text-slate-500 mt-1">Duração sugerida: 1h30 &bull; BNB, FNE, Crediamigo / Agroamigo</p>
                 </div>
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                    <div class="bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-center min-w-[120px]">
-                        <span id="timer-display" class="text-2xl font-bold text-slate-900 tabular-nums">00:00:00</span>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl px-5 py-3 text-center min-w-[136px]">
+                        <span id="timer-display" class="text-2xl font-bold text-slate-900 tabular-nums tracking-tight">00:00:00</span>
                     </div>
                     <div class="flex gap-2">
-                        <button onclick="toggleTimer()" id="btn-timer-toggle" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-1.5 transition">
+                        <button onclick="toggleTimer()" id="btn-timer-toggle" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-1.5 transition">
                             <i data-lucide="play" class="w-4 h-4"></i> Iniciar
                         </button>
-                        <button onclick="resetTimer()" class="bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 px-3 py-2.5 rounded-lg transition" title="Zerar cronômetro">
+                        <button onclick="resetTimer()" class="bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 px-3 py-3 rounded-xl transition" title="Zerar cronômetro">
                             <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                         </button>
-                        <button onclick="concluirBlocoCiclo()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-1.5 transition">
+                        <button onclick="concluirBlocoCiclo()" class="btn-brand px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-1.5 transition">
                             <i data-lucide="check" class="w-4 h-4"></i> Concluir
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Fila Circular dos 9 Blocos -->
+            <!-- Fila Circular -->
             <div>
-                <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3">Fila do Ciclo (Sem dias fixos)</h3>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-semibold text-slate-800">Fila do Ciclo</h3>
+                    <span id="ciclo-resumo-total" class="text-xs text-slate-400 tabular-nums">9 blocos</span>
+                </div>
                 <div id="lista-ciclo-blocos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
             </div>
         </section>
 
-        <!-- ABA: CADERNO DE ERROS AUTOMÁTICO -->
-        <section id="tab-erros" class="tab-content p-4 md:p-8 max-w-5xl mx-auto space-y-6 pb-24 md:pb-10">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- ABA: CONTEÚDOS -->
+        <section id="tab-conteudos" class="tab-content p-4 md:p-8 lg:p-10 max-w-5xl mx-auto space-y-6 pb-24 md:pb-12">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                    <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Caderno de Erros</h2>
-                    <p class="text-sm text-slate-500 mt-0.5">Gerado automaticamente a partir das baterias com erros registrados.</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Edital verticalizado</p>
+                    <h2 class="text-2xl font-bold text-slate-900 tracking-tight mt-0.5">Conteúdos &amp; Camadas</h2>
                 </div>
-                <button onclick="abrirModalNovoErro()" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition shrink-0">
+                <button onclick="adicionarDisciplina()" class="btn-brand px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition shrink-0">
+                    <i data-lucide="plus" class="w-4 h-4"></i> Nova Disciplina
+                </button>
+            </div>
+            <div id="lista-disciplinas" class="space-y-3"></div>
+        </section>
+
+        <!-- ABA: CADERNO DE ERROS -->
+        <section id="tab-erros" class="tab-content p-4 md:p-8 lg:p-10 max-w-5xl mx-auto space-y-6 pb-24 md:pb-12">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Revisão ativa</p>
+                    <h2 class="text-2xl font-bold text-slate-900 tracking-tight mt-0.5">Caderno de Erros</h2>
+                </div>
+                <button onclick="abrirModalNovoErro()" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition shrink-0">
                     <i data-lucide="plus" class="w-4 h-4"></i> Adicionar Manual
                 </button>
             </div>
 
-            <!-- Filtros -->
             <div class="flex flex-wrap gap-2">
-                <button onclick="setFiltroErros('todos')" id="filtro-erro-todos" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">Todos</button>
-                <button onclick="setFiltroErros('pendente')" id="filtro-erro-pendente" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Pendentes</button>
-                <button onclick="setFiltroErros('revisado')" id="filtro-erro-revisado" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Revisados</button>
-                <button onclick="setFiltroErros('dominado')" id="filtro-erro-dominado" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Dominados</button>
+                <button onclick="setFiltroErros('todos')" id="filtro-erro-todos" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white transition">Todos</button>
+                <button onclick="setFiltroErros('pendente')" id="filtro-erro-pendente" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Pendentes</button>
+                <button onclick="setFiltroErros('revisado')" id="filtro-erro-revisado" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Revisados</button>
+                <button onclick="setFiltroErros('dominado')" id="filtro-erro-dominado" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Dominados</button>
             </div>
 
             <div id="lista-caderno-erros" class="space-y-3"></div>
@@ -259,40 +297,83 @@
 
     <!-- Mobile Bottom Nav -->
     <nav class="md:hidden flex items-center justify-around bg-white border-t border-slate-200 py-2 px-1 z-10 shrink-0">
-        <button onclick="switchTab('conteudos')" id="mob-conteudos" class="flex flex-col items-center gap-1 px-3 py-1 text-slate-400 mobile-nav-active">
-            <i data-lucide="library" class="w-5 h-5"></i><span class="text-[10px]">Conteúdos</span>
-        </button>
-        <button onclick="switchTab('desempenho')" id="mob-desempenho" class="flex flex-col items-center gap-1 px-3 py-1 text-slate-400">
-            <i data-lucide="bar-chart-2" class="w-5 h-5"></i><span class="text-[10px]">Dashboard</span>
+        <button onclick="switchTab('desempenho')" id="mob-desempenho" class="flex flex-col items-center gap-1 px-3 py-1 text-slate-400 mobile-nav-active">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i><span class="text-[10px]">Dashboard</span>
         </button>
         <button onclick="switchTab('ciclo')" id="mob-ciclo" class="flex flex-col items-center gap-1 px-3 py-1 text-slate-400">
             <i data-lucide="refresh-cw" class="w-5 h-5"></i><span class="text-[10px]">Ciclo</span>
         </button>
-        <button onclick="switchTab('erros')" id="mob-erros" class="flex flex-col items-center gap-1 px-3 py-1 text-slate-400 relative">
+        <button onclick="switchTab('conteudos')" id="mob-conteudos" class="flex flex-col items-center gap-1 px-3 py-1 text-slate-400">
+            <i data-lucide="library" class="w-5 h-5"></i><span class="text-[10px]">Conteúdos</span>
+        </button>
+        <button onclick="switchTab('erros')" id="mob-erros" class="flex flex-col items-center gap-1 px-3 py-1 text-slate-400">
             <i data-lucide="book-x" class="w-5 h-5"></i><span class="text-[10px]">Erros</span>
         </button>
     </nav>
 
-    <!-- Modal Gerenciar Sessões -->
-    <div id="modal-sessoes" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-2xl w-full max-w-md shadow-xl overflow-hidden my-auto border border-slate-200">
-            <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
+    <!-- Modal Configurar Ciclo -->
+    <div id="modal-config-ciclo" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200">
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center shrink-0">
+                <div>
+                    <h3 class="font-bold text-slate-900">Configurar Ciclo de Estudo</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Personalize a ordem, duração e foco dos seus blocos.</p>
+                </div>
+                <button onclick="fecharModalConfigCiclo()" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="p-6 flex-1 overflow-y-auto space-y-5">
+                <!-- Formulário adicionar novo bloco -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                    <p class="text-xs font-semibold text-slate-700">Adicionar novo bloco à fila</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input type="text" id="novo-bloco-materia" placeholder="Matéria (ex: Português)" class="sm:col-span-2 bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-200">
+                        <input type="text" id="novo-bloco-duracao" placeholder="Duração (ex: 1h30)" value="1h30" class="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-200">
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <input type="text" id="novo-bloco-foco" placeholder="Foco sugerido (opcional, ex: Questões FGV)" class="flex-1 bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-200">
+                        <button onclick="adicionarBlocoCiclo()" class="btn-brand px-4 py-2 rounded-lg text-sm font-semibold flex items-center justify-center gap-1.5 transition shrink-0">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lista editável -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-xs font-semibold text-slate-700">Blocos atuais</p>
+                        <button onclick="restaurarCicloPadrao()" class="text-xs font-medium text-[#7C1D2E] hover:underline">Restaurar padrão BNB (9 blocos)</button>
+                    </div>
+                    <div id="lista-config-blocos" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end shrink-0">
+                <button onclick="fecharModalConfigCiclo()" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2 rounded-xl text-sm font-semibold transition">Concluir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Sessões -->
+    <div id="modal-sessoes" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden my-auto border border-slate-200">
+            <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
                 <h3 class="font-bold text-slate-900">Sessões de Estudo</h3>
                 <button onclick="fecharModalSessoes()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <div class="p-5 space-y-4">
                 <div id="lista-sessoes" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
-                <button onclick="criarNovaSessao()" class="w-full bg-slate-900 hover:bg-slate-800 text-white py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition">
-                    <i data-lucide="plus" class="w-4 h-4"></i> Criar Nova Sessão (Novo Concurso)
+                <button onclick="criarNovaSessao()" class="w-full btn-brand py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition">
+                    <i data-lucide="plus" class="w-4 h-4"></i> Criar Nova Sessão
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Modal Migração de Matéria -->
-    <div id="modal-migrar" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-2xl w-full max-w-md shadow-xl overflow-hidden my-auto flex flex-col max-h-[90vh] border border-slate-200">
-            <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex justify-between items-center shrink-0">
+    <!-- Modal Migração -->
+    <div id="modal-migrar" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden my-auto flex flex-col max-h-[90vh] border border-slate-200">
+            <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center shrink-0">
                 <div>
                     <h3 class="font-bold text-slate-900">Migrar Matéria</h3>
                     <p class="text-[11px] text-slate-500">Copiar conteúdos para outra sessão</p>
@@ -302,28 +383,28 @@
             <div class="p-5 overflow-y-auto space-y-4">
                 <input type="hidden" id="migrar-disc-id">
                 <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase mb-2">1. Sessão de Destino</label>
-                    <select id="select-migrar-sessao" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></select>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-2">1. Sessão de Destino</label>
+                    <select id="select-migrar-sessao" class="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl p-2.5 text-sm focus:outline-none"></select>
                 </div>
                 <div>
                     <div class="flex justify-between items-center mb-2">
-                        <label class="text-xs font-bold text-slate-500 uppercase">2. Selecione os Assuntos</label>
-                        <button onclick="toggleMarcarTodosAssuntos()" class="text-[11px] text-blue-600 font-semibold hover:underline">Marcar/Desmarcar Todos</button>
+                        <label class="text-xs font-semibold text-slate-500 uppercase">2. Selecione os Assuntos</label>
+                        <button onclick="toggleMarcarTodosAssuntos()" class="text-[11px] text-[#7C1D2E] font-semibold hover:underline">Marcar/Desmarcar Todos</button>
                     </div>
-                    <div id="lista-migrar-assuntos" class="bg-slate-50 border border-slate-200 rounded-lg p-2 space-y-1 max-h-48 overflow-y-auto"></div>
+                    <div id="lista-migrar-assuntos" class="bg-slate-50 border border-slate-200 rounded-xl p-2 space-y-1 max-h-48 overflow-y-auto"></div>
                 </div>
             </div>
-            <div class="p-4 bg-slate-50 border-t border-slate-200 flex gap-3 shrink-0">
-                <button onclick="fecharModalMigrar()" class="flex-1 bg-white border border-slate-300 text-slate-700 py-2.5 rounded-lg font-semibold text-sm hover:bg-slate-50 transition">Cancelar</button>
-                <button onclick="confirmarMigracao()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-lg font-semibold text-sm transition">Copiar Matéria</button>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 flex gap-3 shrink-0">
+                <button onclick="fecharModalMigrar()" class="flex-1 bg-white border border-slate-200 text-slate-700 py-2.5 rounded-xl font-semibold text-sm hover:bg-slate-50 transition">Cancelar</button>
+                <button onclick="confirmarMigracao()" class="flex-1 btn-brand py-2.5 rounded-xl font-semibold text-sm transition">Copiar Matéria</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal Lançar Bateria -->
-    <div id="modal-questoes" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50 overflow-y-auto">
-        <div class="bg-white rounded-2xl w-full max-w-md shadow-xl overflow-hidden my-auto border border-slate-200">
-            <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
+    <!-- Modal Aferição -->
+    <div id="modal-questoes" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50 overflow-y-auto">
+        <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden my-auto border border-slate-200">
+            <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
                 <h3 class="font-bold text-slate-900">Aferição de Desempenho</h3>
                 <button onclick="fecharModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
@@ -331,99 +412,99 @@
                 <input type="hidden" id="modal-disc-id">
                 <input type="hidden" id="modal-assunto-id">
 
-                <div class="bg-slate-50 border border-slate-200 p-3 rounded-lg text-center">
-                    <p id="modal-assunto-nome" class="text-sm font-bold text-slate-800 leading-tight"></p>
-                    <p id="modal-assunto-camada" class="text-[11px] font-semibold text-blue-600 uppercase mt-1"></p>
+                <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-xl text-center">
+                    <p id="modal-assunto-nome" class="text-sm font-bold text-slate-900 leading-tight"></p>
+                    <p id="modal-assunto-camada" class="text-[11px] font-semibold text-[#7C1D2E] uppercase mt-1"></p>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Questões Feitas</label>
-                        <input type="number" id="input-feitas" min="1" class="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-lg p-2.5 text-lg font-bold text-center tabular-nums focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Questões Feitas</label>
+                        <input type="number" id="input-feitas" min="1" class="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl p-2.5 text-lg font-bold text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-200">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Erros</label>
-                        <input type="number" id="input-erros" min="0" class="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-lg p-2.5 text-lg font-bold text-center tabular-nums focus:ring-2 focus:ring-red-500 focus:outline-none">
+                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Erros</label>
+                        <input type="number" id="input-erros" min="0" class="w-full bg-slate-50 border border-slate-200 text-slate-900 rounded-xl p-2.5 text-lg font-bold text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-rose-200">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Nível de Confiança</label>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1.5">Nível de Confiança</label>
                     <div class="flex gap-2">
-                        <button id="btn-conf-1" onclick="window.setConfianca(1)" class="flex-1 btn-conf-1 border border-slate-200 bg-slate-50 py-2 rounded-lg text-xs font-semibold text-slate-600 flex flex-col items-center gap-1 transition">
-                            <i data-lucide="frown" class="w-4 h-4 text-red-500"></i> Instável
+                        <button id="btn-conf-1" onclick="window.setConfianca(1)" class="flex-1 btn-conf-1 border border-slate-200 bg-slate-50 py-2 rounded-xl text-xs font-semibold text-slate-600 flex flex-col items-center gap-1 transition">
+                            <i data-lucide="frown" class="w-4 h-4 text-rose-500"></i> Instável
                         </button>
-                        <button id="btn-conf-2" onclick="window.setConfianca(2)" class="flex-1 btn-conf-2 border border-slate-200 bg-slate-50 py-2 rounded-lg text-xs font-semibold text-slate-600 flex flex-col items-center gap-1 transition btn-conf-active">
+                        <button id="btn-conf-2" onclick="window.setConfianca(2)" class="flex-1 btn-conf-2 border border-slate-200 bg-slate-50 py-2 rounded-xl text-xs font-semibold text-slate-600 flex flex-col items-center gap-1 transition btn-conf-active">
                             <i data-lucide="meh" class="w-4 h-4 text-amber-500"></i> Consolidando
                         </button>
-                        <button id="btn-conf-3" onclick="window.setConfianca(3)" class="flex-1 btn-conf-3 border border-slate-200 bg-slate-50 py-2 rounded-lg text-xs font-semibold text-slate-600 flex flex-col items-center gap-1 transition">
+                        <button id="btn-conf-3" onclick="window.setConfianca(3)" class="flex-1 btn-conf-3 border border-slate-200 bg-slate-50 py-2 rounded-xl text-xs font-semibold text-slate-600 flex flex-col items-center gap-1 transition">
                             <i data-lucide="smile" class="w-4 h-4 text-emerald-500"></i> Estável
                         </button>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Anotação / Pegadinha FGV (Vai para o Caderno de Erros)</label>
-                    <input type="text" id="input-obs" placeholder="Ex: Confundi conectivo concessivo com causal..." class="w-full bg-slate-50 border border-slate-200 text-slate-700 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Anotação / Pegadinha FGV</label>
+                    <input type="text" id="input-obs" placeholder="Ex: Errei conectivo concessivo..." class="w-full bg-slate-50 border border-slate-200 text-slate-700 rounded-xl p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-200">
                 </div>
 
                 <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
-                    <input type="checkbox" id="chk-enviar-caderno" checked class="w-4 h-4 text-blue-600 rounded border-slate-300">
-                    Registrar erros automaticamente no Caderno de Erros
+                    <input type="checkbox" id="chk-enviar-caderno" checked class="w-4 h-4 accent-[#7C1D2E] rounded">
+                    Enviar erros automaticamente para o Caderno de Erros
                 </label>
             </div>
-            <div class="p-4 bg-slate-50 border-t border-slate-200 flex gap-3">
-                <button onclick="fecharModal()" class="flex-1 bg-white border border-slate-300 text-slate-700 py-2.5 rounded-lg font-semibold text-sm hover:bg-slate-50 transition">Cancelar</button>
-                <button onclick="salvarBateria()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-lg font-semibold text-sm transition">Salvar Aferição</button>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 flex gap-3">
+                <button onclick="fecharModal()" class="flex-1 bg-white border border-slate-200 text-slate-700 py-2.5 rounded-xl font-semibold text-sm hover:bg-slate-50 transition">Cancelar</button>
+                <button onclick="salvarBateria()" class="flex-1 btn-brand py-2.5 rounded-xl font-semibold text-sm transition">Salvar Aferição</button>
             </div>
         </div>
     </div>
 
     <!-- Modal Histórico -->
-    <div id="modal-historico" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col shadow-xl overflow-hidden border border-slate-200">
-            <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex justify-between items-center shrink-0">
+    <div id="modal-historico" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200">
+            <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center shrink-0">
                 <div>
                     <h3 class="font-bold text-slate-900">Histórico de Baterias</h3>
                     <p id="hist-assunto-nome" class="text-[11px] font-semibold text-slate-500 uppercase mt-0.5"></p>
                 </div>
                 <button onclick="fecharModalHistorico()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <div class="p-5 flex-1 overflow-y-auto bg-slate-50/50">
+            <div class="p-5 flex-1 overflow-y-auto bg-slate-50/60">
                 <div id="lista-baterias" class="space-y-3"></div>
             </div>
         </div>
     </div>
 
     <!-- Modal Novo Erro Manual -->
-    <div id="modal-novo-erro" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-2xl w-full max-w-md shadow-xl overflow-hidden my-auto border border-slate-200">
-            <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
-                <h3 class="font-bold text-slate-900">Novo Registro no Caderno</h3>
+    <div id="modal-novo-erro" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden my-auto border border-slate-200">
+            <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
+                <h3 class="font-bold text-slate-900">Novo Registro de Erro</h3>
                 <button onclick="fecharModalNovoErro()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <div class="p-5 space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Disciplina</label>
-                    <input type="text" id="erro-manual-disc" placeholder="Ex: Língua Portuguesa" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Disciplina</label>
+                    <input type="text" id="erro-manual-disc" placeholder="Ex: Língua Portuguesa" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-sm focus:outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Assunto</label>
-                    <input type="text" id="erro-manual-assunto" placeholder="Ex: Valor semântico dos conectivos" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Assunto</label>
+                    <input type="text" id="erro-manual-assunto" placeholder="Ex: Conectivos" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-sm focus:outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Motivo do erro / Regra para revisar</label>
-                    <textarea id="erro-manual-obs" rows="3" placeholder="Descreva a pegadinha da FGV ou o conceito que errou..." class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Motivo do erro / Regra</label>
+                    <textarea id="erro-manual-obs" rows="3" placeholder="Descreva a pegadinha da FGV ou o ponto de atenção..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-sm focus:outline-none"></textarea>
                 </div>
             </div>
-            <div class="p-4 bg-slate-50 border-t border-slate-200 flex gap-3">
-                <button onclick="fecharModalNovoErro()" class="flex-1 bg-white border border-slate-300 text-slate-700 py-2.5 rounded-lg font-semibold text-sm hover:bg-slate-50 transition">Cancelar</button>
-                <button onclick="salvarErroManual()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-lg font-semibold text-sm transition">Salvar Erro</button>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 flex gap-3">
+                <button onclick="fecharModalNovoErro()" class="flex-1 bg-white border border-slate-200 text-slate-700 py-2.5 rounded-xl font-semibold text-sm hover:bg-slate-50 transition">Cancelar</button>
+                <button onclick="salvarErroManual()" class="flex-1 btn-brand py-2.5 rounded-xl font-semibold text-sm transition">Salvar</button>
             </div>
         </div>
     </div>
 
-    <!-- CORE JAVASCRIPT (Firebase & Netlify preservados integralmente) -->
+    <!-- CORE JAVASCRIPT (Firebase & Netlify preservados) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
@@ -439,13 +520,13 @@
         let unsubscribe = null;
         const userId = 'USER_VX3QPW';
 
-        // Ciclo Enxuto BNB (FGV) — 9 blocos (13h00)
-        const CICLO_PADRAO = [
+        // Ciclo padrão BNB (FGV) — 9 blocos
+        const CICLO_DEFAULT = [
             { materia: "Conhecimentos Bancários", duracao: "1h30", foco: "BNB, FNE, Crediamigo / Agroamigo" },
             { materia: "Língua Portuguesa", duracao: "1h30", foco: "Questões FGV e conectivos" },
-            { materia: "Matemática / RLM / Mat. Fin.", duracao: "1h30", foco: "Resolução passo a passo e interpretação" },
+            { materia: "Matemática / RLM / Mat. Fin.", duracao: "1h30", foco: "Interpretação e resolução passo a passo" },
             { materia: "Conhecimentos Bancários", duracao: "1h30", foco: "Questões e normativos do SFN" },
-            { materia: "Língua Portuguesa", duracao: "1h30", foco: "Interpretação, inferência e reescrita" },
+            { materia: "Língua Portuguesa", duracao: "1h30", foco: "Inferência, reescrita e ambiguidade" },
             { materia: "Noções de TI", duracao: "1h00", foco: "Segurança, nuvem e produtividade" },
             { materia: "Matemática / RLM / Mat. Fin.", duracao: "1h30", foco: "Juros, porcentagem e lógica" },
             { materia: "Conhecimentos Bancários", duracao: "1h30", foco: "Revisão de normas e erros" },
@@ -467,31 +548,22 @@
         let disciplinasAbertas = new Set();
         let currentConfianca = 2;
         let filtroErros = 'todos';
-
-        // Estado do Cronômetro
         let timerInterval = null;
         let timerSeconds = 0;
 
         window.switchTab = (tabName) => {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            const tabEl = document.getElementById('tab-' + tabName);
-            if (tabEl) tabEl.classList.add('active');
+            document.getElementById('tab-' + tabName)?.classList.add('active');
 
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('nav-active'));
             document.getElementById('nav-' + tabName)?.classList.add('nav-active');
 
-            ['mob-conteudos', 'mob-desempenho', 'mob-ciclo', 'mob-erros'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) {
-                    el.classList.remove('mobile-nav-active');
-                    el.classList.add('text-slate-400');
-                }
+            ['desempenho', 'ciclo', 'conteudos', 'erros'].forEach(id => {
+                const el = document.getElementById('mob-' + id);
+                if (el) { el.classList.remove('mobile-nav-active'); el.classList.add('text-slate-400'); }
             });
             const mobEl = document.getElementById('mob-' + tabName);
-            if (mobEl) {
-                mobEl.classList.add('mobile-nav-active');
-                mobEl.classList.remove('text-slate-400');
-            }
+            if (mobEl) { mobEl.classList.add('mobile-nav-active'); mobEl.classList.remove('text-slate-400'); }
             lucide.createIcons();
         };
 
@@ -507,7 +579,8 @@
                     nome: 'Sessão Principal',
                     disciplinas: dadosBrutos.disciplinas || [],
                     cicloIndex: dadosBrutos.cicloIndex || 0,
-                    cicloVoltas: 0
+                    cicloVoltas: 0,
+                    cicloBlocos: JSON.parse(JSON.stringify(CICLO_DEFAULT))
                 }],
                 cadernoErros: [],
                 configuracoes: { metaHoras: 20 }
@@ -516,13 +589,21 @@
 
         function getObjetivoAtivo() {
             if (!baseDados.objetivos || baseDados.objetivos.length === 0) {
-                baseDados.objetivos = [{ id: 'default-obj', nome: 'Sessão Principal', disciplinas: [], cicloIndex: 0, cicloVoltas: 0 }];
+                baseDados.objetivos = [{
+                    id: 'default-obj', nome: 'Sessão Principal', disciplinas: [],
+                    cicloIndex: 0, cicloVoltas: 0,
+                    cicloBlocos: JSON.parse(JSON.stringify(CICLO_DEFAULT))
+                }];
                 baseDados.objetivoAtivo = 'default-obj';
             }
             const obj = baseDados.objetivos.find(o => o.id === baseDados.objetivoAtivo) || baseDados.objetivos[0];
+            if (!obj.disciplinas) obj.disciplinas = [];
             if (typeof obj.cicloIndex !== 'number') obj.cicloIndex = 0;
             if (typeof obj.cicloVoltas !== 'number') obj.cicloVoltas = 0;
-            if (!obj.disciplinas) obj.disciplinas = [];
+            if (!Array.isArray(obj.cicloBlocos) || obj.cicloBlocos.length === 0) {
+                obj.cicloBlocos = JSON.parse(JSON.stringify(CICLO_DEFAULT));
+            }
+            if (obj.cicloIndex >= obj.cicloBlocos.length) obj.cicloIndex = 0;
             return obj;
         }
 
@@ -531,59 +612,47 @@
                 if (!db) { const app = initializeApp(firebaseConfig); db = getFirestore(app); }
                 if (unsubscribe) unsubscribe();
                 docRef = doc(db, "dados_estudo_pro", userId);
-
                 mostrarStatusCloud(true, "Sincronizado");
 
                 unsubscribe = onSnapshot(docRef, (docSnap) => {
                     if (docSnap.exists()) {
-                        const dadosNuvem = realizarMigracaoEstrutural(docSnap.data());
-                        baseDados = dadosNuvem;
+                        baseDados = realizarMigracaoEstrutural(docSnap.data());
                         localStorage.setItem(`estudei_dados_pro_${userId}`, JSON.stringify(baseDados));
                         atualizarTela();
                     } else {
                         salvarNaNuvem();
                         atualizarTela();
                     }
-                }, () => {
-                    mostrarStatusCloud(false, "Offline (Local)");
-                    atualizarTela();
-                });
-            } catch (error) {
-                mostrarStatusCloud(false, "Erro Cloud");
-                atualizarTela();
-            }
+                }, () => { mostrarStatusCloud(false, "Offline (Local)"); atualizarTela(); });
+            } catch (error) { mostrarStatusCloud(false, "Erro Cloud"); atualizarTela(); }
         }
 
         iniciarFirebase();
 
         function mostrarStatusCloud(online, texto) {
-            const statusHtm = online
-                ? `<span class="flex items-center gap-1.5 text-emerald-600 font-semibold"><i data-lucide="cloud-check" class="w-4 h-4"></i> ${texto}</span>`
+            const htm = online
+                ? `<span class="flex items-center gap-1.5 text-emerald-700 font-semibold"><i data-lucide="cloud-check" class="w-4 h-4"></i> ${texto}</span>`
                 : `<span class="flex items-center gap-1.5 text-slate-400 font-semibold"><i data-lucide="cloud-off" class="w-4 h-4"></i> ${texto}</span>`;
-            document.getElementById('cloud-status').innerHTML = statusHtm;
+            document.getElementById('cloud-status').innerHTML = htm;
             const mob = document.getElementById('cloud-status-mobile');
             if (mob) mob.innerHTML = online
-                ? `<i data-lucide="cloud-check" class="w-4 h-4 text-emerald-500"></i>`
+                ? `<i data-lucide="cloud-check" class="w-4 h-4 text-emerald-600"></i>`
                 : `<i data-lucide="cloud-off" class="w-4 h-4 text-slate-400"></i>`;
             lucide.createIcons();
         }
 
         async function salvarDados() {
             localStorage.setItem(`estudei_dados_pro_${userId}`, JSON.stringify(baseDados));
-            if (db && docRef) {
-                try { await salvarNaNuvem(); } catch (e) {}
-            }
+            if (db && docRef) { try { await salvarNaNuvem(); } catch (e) {} }
             atualizarTela();
         }
 
-        async function salvarNaNuvem() {
-            await setDoc(docRef, baseDados);
-        }
+        async function salvarNaNuvem() { await setDoc(docRef, baseDados); }
 
         window.exportarBackup = () => {
             const a = document.createElement('a');
             a.href = URL.createObjectURL(new Blob([JSON.stringify(baseDados, null, 2)], { type: "application/json" }));
-            a.download = `estudei_backup_${new Date().toISOString().split('T')[0]}.json`;
+            a.download = `central_fgv_backup_${new Date().toISOString().split('T')[0]}.json`;
             a.click();
         };
 
@@ -594,31 +663,118 @@
             reader.onload = async (e) => {
                 try {
                     const parsed = JSON.parse(e.target.result);
-                    if (confirm("Importação substituirá os dados atuais. Deseja continuar?")) {
+                    if (confirm("Importação substituirá os dados atuais. Continuar?")) {
                         baseDados = realizarMigracaoEstrutural(parsed);
                         await salvarDados();
                         alert("Restaurado com sucesso!");
                     }
-                } catch (error) { alert("Formato inválido."); }
+                } catch (err) { alert("Formato inválido."); }
             };
             reader.readAsText(file);
         };
 
-        // --- GESTOR DE SESSÕES ---
+        // --- CONFIGURADOR DO CICLO DE ESTUDO ---
+        window.abrirModalConfigCiclo = () => {
+            renderConfigCiclo();
+            document.getElementById('modal-config-ciclo').classList.remove('hidden');
+            document.getElementById('modal-config-ciclo').classList.add('flex');
+        };
+
+        window.fecharModalConfigCiclo = () => {
+            document.getElementById('modal-config-ciclo').classList.add('hidden');
+            document.getElementById('modal-config-ciclo').classList.remove('flex');
+            atualizarTela();
+        };
+
+        function renderConfigCiclo() {
+            const obj = getObjetivoAtivo();
+            const cont = document.getElementById('lista-config-blocos');
+            cont.innerHTML = '';
+
+            obj.cicloBlocos.forEach((b, idx) => {
+                cont.innerHTML += `
+                    <div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center gap-2.5">
+                        <span class="text-[11px] font-bold text-slate-400 tabular-nums w-8 shrink-0">#${String(idx + 1).padStart(2, '0')}</span>
+                        <input type="text" value="${b.materia.replace(/"/g, '&quot;')}" onchange="editarBlocoCiclo(${idx}, 'materia', this.value)" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-sm font-medium text-slate-800 focus:outline-none">
+                        <input type="text" value="${b.duracao.replace(/"/g, '&quot;')}" onchange="editarBlocoCiclo(${idx}, 'duracao', this.value)" class="w-20 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-sm text-center tabular-nums focus:outline-none">
+                        <input type="text" value="${(b.foco || '').replace(/"/g, '&quot;')}" onchange="editarBlocoCiclo(${idx}, 'foco', this.value)" placeholder="Foco" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-600 focus:outline-none">
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="moverBlocoCiclo(${idx}, -1)" class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg" title="Subir"><i data-lucide="arrow-up" class="w-3.5 h-3.5"></i></button>
+                            <button onclick="moverBlocoCiclo(${idx}, 1)" class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg" title="Descer"><i data-lucide="arrow-down" class="w-3.5 h-3.5"></i></button>
+                            <button onclick="excluirBlocoCiclo(${idx})" class="p-1.5 text-slate-300 hover:text-rose-600 hover:bg-rose-50 rounded-lg" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+            lucide.createIcons();
+        }
+
+        window.adicionarBlocoCiclo = () => {
+            const materia = document.getElementById('novo-bloco-materia').value.trim();
+            const duracao = document.getElementById('novo-bloco-duracao').value.trim() || '1h30';
+            const foco = document.getElementById('novo-bloco-foco').value.trim() || 'Revisão e questões';
+            if (!materia) { alert("Informe a matéria do bloco."); return; }
+
+            const obj = getObjetivoAtivo();
+            obj.cicloBlocos.push({ materia, duracao, foco });
+            document.getElementById('novo-bloco-materia').value = '';
+            document.getElementById('novo-bloco-foco').value = '';
+            salvarDados();
+            renderConfigCiclo();
+        };
+
+        window.editarBlocoCiclo = (idx, campo, valor) => {
+            const obj = getObjetivoAtivo();
+            if (obj.cicloBlocos[idx]) {
+                obj.cicloBlocos[idx][campo] = valor.trim();
+                salvarDados();
+            }
+        };
+
+        window.moverBlocoCiclo = (idx, dir) => {
+            const obj = getObjetivoAtivo();
+            const novoIdx = idx + dir;
+            if (novoIdx < 0 || novoIdx >= obj.cicloBlocos.length) return;
+            const temp = obj.cicloBlocos[idx];
+            obj.cicloBlocos[idx] = obj.cicloBlocos[novoIdx];
+            obj.cicloBlocos[novoIdx] = temp;
+            salvarDados();
+            renderConfigCiclo();
+        };
+
+        window.excluirBlocoCiclo = (idx) => {
+            const obj = getObjetivoAtivo();
+            if (obj.cicloBlocos.length <= 1) { alert("O ciclo precisa ter pelo menos 1 bloco."); return; }
+            obj.cicloBlocos.splice(idx, 1);
+            if (obj.cicloIndex >= obj.cicloBlocos.length) obj.cicloIndex = 0;
+            salvarDados();
+            renderConfigCiclo();
+        };
+
+        window.restaurarCicloPadrao = () => {
+            if (!confirm("Restaurar os 9 blocos padrão do BNB (FGV)?")) return;
+            const obj = getObjetivoAtivo();
+            obj.cicloBlocos = JSON.parse(JSON.stringify(CICLO_DEFAULT));
+            obj.cicloIndex = 0;
+            salvarDados();
+            renderConfigCiclo();
+        };
+
+        // --- SESSÕES ---
         window.abrirModalSessoes = () => {
             const html = document.getElementById('lista-sessoes');
             html.innerHTML = '';
             baseDados.objetivos.forEach(o => {
                 const ativo = o.id === baseDados.objetivoAtivo;
                 html.innerHTML += `
-                    <div class="flex items-center justify-between p-3 border rounded-lg ${ativo ? 'bg-blue-50 border-blue-200' : 'bg-white border-slate-200 hover:bg-slate-50 cursor-pointer'}" ${ativo ? '' : `onclick="mudarSessao('${o.id}')"`}>
+                    <div class="flex items-center justify-between p-3 border rounded-xl ${ativo ? 'bg-[#FDF2F4] border-[#F2CCD4]' : 'bg-white border-slate-200 hover:bg-slate-50 cursor-pointer'}" ${ativo ? '' : `onclick="mudarSessao('${o.id}')"`}>
                         <div>
-                            <p class="font-semibold text-sm ${ativo ? 'text-blue-700' : 'text-slate-800'}">${o.nome}</p>
+                            <p class="font-semibold text-sm ${ativo ? 'text-[#7C1D2E]' : 'text-slate-800'}">${o.nome}</p>
                             <p class="text-[11px] text-slate-500">${o.disciplinas ? o.disciplinas.length : 0} disciplinas</p>
                         </div>
                         <div class="flex items-center gap-2">
-                            ${ativo ? '<span class="bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Atual</span>' : '<i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>'}
-                            ${!ativo && baseDados.objetivos.length > 1 ? `<button onclick="excluirSessao('${o.id}', event)" class="text-slate-300 hover:text-red-500 p-1" title="Excluir sessão"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+                            ${ativo ? '<span class="btn-brand text-[10px] font-bold px-2 py-0.5 rounded-full">Atual</span>' : '<i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>'}
+                            ${!ativo && baseDados.objetivos.length > 1 ? `<button onclick="excluirSessao('${o.id}', event)" class="text-slate-300 hover:text-rose-500 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
                         </div>
                     </div>
                 `;
@@ -641,10 +797,14 @@
         };
 
         window.criarNovaSessao = () => {
-            const nome = prompt("Nome da Nova Sessão de Estudos (Ex: BNB - FGV):");
+            const nome = prompt("Nome da Nova Sessão (Ex: BNB - FGV):");
             if (nome && nome.trim() !== '') {
                 const novoId = 'sessao-' + Date.now();
-                baseDados.objetivos.push({ id: novoId, nome: nome.trim(), disciplinas: [], cicloIndex: 0, cicloVoltas: 0 });
+                baseDados.objetivos.push({
+                    id: novoId, nome: nome.trim(), disciplinas: [],
+                    cicloIndex: 0, cicloVoltas: 0,
+                    cicloBlocos: JSON.parse(JSON.stringify(CICLO_DEFAULT))
+                });
                 baseDados.objetivoAtivo = novoId;
                 disciplinasAbertas.clear();
                 salvarDados();
@@ -654,44 +814,40 @@
 
         window.excluirSessao = (id, event) => {
             event.stopPropagation();
-            if (baseDados.objetivos.length <= 1) { alert("Você não pode excluir a única sessão restante."); return; }
-            if (!confirm("Tem certeza que deseja excluir esta sessão e todas as suas disciplinas?")) return;
+            if (baseDados.objetivos.length <= 1) return;
+            if (!confirm("Excluir esta sessão e todas as suas disciplinas?")) return;
             baseDados.objetivos = baseDados.objetivos.filter(o => o.id !== id);
             if (baseDados.objetivoAtivo === id) baseDados.objetivoAtivo = baseDados.objetivos[0].id;
             salvarDados();
             abrirModalSessoes();
         };
 
-        // --- MIGRAÇÃO DE MATÉRIAS ---
+        // --- MIGRAÇÃO ---
         window.abrirModalMigrar = (discId) => {
             const obj = getObjetivoAtivo();
             const disc = obj.disciplinas.find(d => d.id === discId);
             let sessoesOp = '';
-            baseDados.objetivos.forEach(o => {
-                if (o.id !== obj.id) sessoesOp += `<option value="${o.id}">${o.nome}</option>`;
-            });
-            if (sessoesOp === '') { alert("Crie uma Nova Sessão de Estudo primeiro para migrar conteúdos."); return; }
+            baseDados.objetivos.forEach(o => { if (o.id !== obj.id) sessoesOp += `<option value="${o.id}">${o.nome}</option>`; });
+            if (!sessoesOp) { alert("Crie uma Nova Sessão primeiro."); return; }
 
             document.getElementById('select-migrar-sessao').innerHTML = sessoesOp;
             document.getElementById('migrar-disc-id').value = discId;
-
             let htmlAssuntos = '';
             disc.assuntos.forEach(a => {
                 htmlAssuntos += `
-                    <label class="flex items-center gap-3 p-2 hover:bg-slate-100 rounded cursor-pointer border-b border-slate-100 last:border-0 text-sm text-slate-700">
-                        <input type="checkbox" class="migrar-chk w-4 h-4 text-blue-600 rounded" value="${a.id}" checked>
+                    <label class="flex items-center gap-3 p-2 hover:bg-slate-100 rounded-lg cursor-pointer text-sm text-slate-700">
+                        <input type="checkbox" class="migrar-chk w-4 h-4 accent-[#7C1D2E] rounded" value="${a.id}" checked>
                         ${a.nome}
                     </label>
                 `;
             });
-            document.getElementById('lista-migrar-assuntos').innerHTML = htmlAssuntos || '<p class="text-xs text-slate-500 p-2">Nenhum assunto nesta disciplina.</p>';
+            document.getElementById('lista-migrar-assuntos').innerHTML = htmlAssuntos || '<p class="text-xs text-slate-500 p-2">Sem assuntos.</p>';
             document.getElementById('modal-migrar').classList.remove('hidden');
             document.getElementById('modal-migrar').classList.add('flex');
         };
 
         window.toggleMarcarTodosAssuntos = () => {
             const chks = document.querySelectorAll('.migrar-chk');
-            if (chks.length === 0) return;
             const algumDesmarcado = Array.from(chks).some(c => !c.checked);
             chks.forEach(c => c.checked = algumDesmarcado);
         };
@@ -704,55 +860,46 @@
         window.confirmarMigracao = () => {
             const discId = document.getElementById('migrar-disc-id').value;
             const targetSessaoId = document.getElementById('select-migrar-sessao').value;
-            const assuntosIds = Array.from(document.querySelectorAll('.migrar-chk:checked')).map(chk => chk.value);
-            if (assuntosIds.length === 0) { alert("Selecione pelo menos um assunto."); return; }
+            const assuntosIds = Array.from(document.querySelectorAll('.migrar-chk:checked')).map(c => c.value);
+            if (!assuntosIds.length) { alert("Selecione pelo menos um assunto."); return; }
 
             const discOriginal = getObjetivoAtivo().disciplinas.find(d => d.id === discId);
             const targetSessao = baseDados.objetivos.find(o => o.id === targetSessaoId);
             if (!targetSessao.disciplinas) targetSessao.disciplinas = [];
-
             let discDestino = targetSessao.disciplinas.find(d => d.nome.toLowerCase().trim() === discOriginal.nome.toLowerCase().trim());
             if (!discDestino) {
                 discDestino = { id: 'disc-' + Date.now() + Math.random().toString(36).substr(2, 4), nome: discOriginal.nome, assuntos: [] };
                 targetSessao.disciplinas.push(discDestino);
             }
-
             assuntosIds.forEach(aId => {
                 const assOriginal = discOriginal.assuntos.find(a => a.id === aId);
                 if (!discDestino.assuntos.some(a => a.nome.toLowerCase().trim() === assOriginal.nome.toLowerCase().trim())) {
-                    const assClone = JSON.parse(JSON.stringify(assOriginal));
-                    assClone.id = 'ass-' + Date.now() + Math.random().toString(36).substr(2, 4);
-                    discDestino.assuntos.push(assClone);
+                    const clone = JSON.parse(JSON.stringify(assOriginal));
+                    clone.id = 'ass-' + Date.now() + Math.random().toString(36).substr(2, 4);
+                    discDestino.assuntos.push(clone);
                 }
             });
-
             salvarDados();
             fecharModalMigrar();
-            alert(`Copiado com sucesso para "${targetSessao.nome}".`);
+            alert(`Copiado para "${targetSessao.nome}".`);
         };
 
-        // --- LÓGICA DE CAMADAS ---
-        function getMetaText(camada) {
-            if (camada === 1) return "75%";
-            if (camada === 2) return "85%";
-            if (camada === 3) return ">90%";
-            return "75%";
-        }
-
-        function avaliarProgresso(assunto, percentualBateria) {
-            let limiteAlerta = 65, atingiuMeta = false;
-            if (assunto.camadaAtual === 1) { atingiuMeta = percentualBateria >= 75; limiteAlerta = 65; }
-            else if (assunto.camadaAtual === 2) { atingiuMeta = percentualBateria >= 85; limiteAlerta = 75; }
-            else { atingiuMeta = percentualBateria > 90; limiteAlerta = 80; }
+        // --- CAMADAS ---
+        function getMetaText(c) { return c === 1 ? "75%" : (c === 2 ? "85%" : ">90%"); }
+        function avaliarProgresso(assunto, perc) {
+            let limite = 65, atingiu = false;
+            if (assunto.camadaAtual === 1) { atingiu = perc >= 75; limite = 65; }
+            else if (assunto.camadaAtual === 2) { atingiu = perc >= 85; limite = 75; }
+            else { atingiu = perc > 90; limite = 80; }
 
             let status = 'neutro', msgAcao = "", avancou = false;
-            if (atingiuMeta) {
-                if (assunto.camadaAtual < 3) { msgAcao = `Avançou! Próxima Meta: ${getMetaText(assunto.camadaAtual + 1)}.`; status = 'sucesso'; avancou = true; }
-                else { msgAcao = `Camada 3 MANTIDA (>90%).`; status = 'sucesso'; }
-            } else if (percentualBateria <= limiteAlerta) {
-                msgAcao = `ATENÇÃO: Queda brusca. Meta: ${getMetaText(assunto.camadaAtual)}.`; status = 'alerta';
+            if (atingiu) {
+                if (assunto.camadaAtual < 3) { msgAcao = `Avançou! Próxima meta: ${getMetaText(assunto.camadaAtual + 1)}.`; status = 'sucesso'; avancou = true; }
+                else { msgAcao = `Camada 3 mantida (>90%).`; status = 'sucesso'; }
+            } else if (perc <= limite) {
+                msgAcao = `Atenção: queda brusca. Meta: ${getMetaText(assunto.camadaAtual)}.`; status = 'alerta';
             } else {
-                msgAcao = `Manter constância. Meta: ${getMetaText(assunto.camadaAtual)}.`; status = 'neutro';
+                msgAcao = `Manter constância. Meta: ${getMetaText(assunto.camadaAtual)}.`;
             }
             return { avancou, status, msgAcao };
         }
@@ -760,12 +907,12 @@
         function recalcularEstadoAssunto(assunto) {
             assunto.camadaAtual = 1;
             assunto.proximaAcao = { status: 'neutro', msg: "Aguardando 1ª aferição." };
-            if (!assunto.historico || assunto.historico.length === 0) return;
+            if (!assunto.historico || !assunto.historico.length) return;
             assunto.historico.sort((a, b) => new Date(a.data) - new Date(b.data)).forEach(bat => {
                 bat.camadaAplicada = assunto.camadaAtual;
-                const avaliacao = avaliarProgresso(assunto, bat.perc);
-                if (avaliacao.avancou) assunto.camadaAtual += 1;
-                assunto.proximaAcao = { status: avaliacao.status, msg: avaliacao.msgAcao };
+                const av = avaliarProgresso(assunto, bat.perc);
+                if (av.avancou) assunto.camadaAtual += 1;
+                assunto.proximaAcao = { status: av.status, msg: av.msgAcao };
                 assunto.nivelConfianca = bat.confianca || 2;
             });
         }
@@ -776,7 +923,7 @@
             document.getElementById('btn-conf-' + val).classList.add('btn-conf-active');
         };
 
-        // --- MANIPULAÇÃO DISCIPLINAS & ASSUNTOS ---
+        // --- CONTEÚDOS ---
         window.toggleDisciplina = (id) => {
             if (disciplinasAbertas.has(id)) disciplinasAbertas.delete(id);
             else disciplinasAbertas.add(id);
@@ -792,7 +939,7 @@
 
         window.excluirDisciplina = (discId, event) => {
             event.stopPropagation();
-            if (!confirm("Tem certeza que deseja apagar esta disciplina e todo o seu histórico?")) return;
+            if (!confirm("Apagar esta disciplina e todo o seu histórico?")) return;
             const obj = getObjetivoAtivo();
             obj.disciplinas = obj.disciplinas.filter(d => d.id !== discId);
             salvarDados();
@@ -803,19 +950,16 @@
             const nome = prompt("Nome do Novo Assunto:");
             if (!nome || !nome.trim()) return;
             getObjetivoAtivo().disciplinas.find(d => d.id === discId).assuntos.push({
-                id: Date.now().toString(),
-                nome: nome.trim(),
-                camadaAtual: 1,
+                id: Date.now().toString(), nome: nome.trim(), camadaAtual: 1,
                 proximaAcao: { status: 'neutro', msg: "Aguardando 1ª aferição." },
-                historico: [],
-                nivelConfianca: 2
+                historico: [], nivelConfianca: 2
             });
             disciplinasAbertas.add(discId);
             salvarDados();
         };
 
         window.excluirAssunto = (discId, assuntoId) => {
-            if (!confirm("Tem certeza que deseja apagar este assunto e todo o seu histórico?")) return;
+            if (!confirm("Apagar este assunto e todo o seu histórico?")) return;
             const disc = getObjetivoAtivo().disciplinas.find(d => d.id === discId);
             disc.assuntos = disc.assuntos.filter(a => a.id !== assuntoId);
             salvarDados();
@@ -835,14 +979,13 @@
             document.getElementById('modal-disc-id').value = discId;
             document.getElementById('modal-assunto-id').value = assuntoId;
             document.getElementById('modal-assunto-nome').innerText = assunto.nome;
-            const camadaAtual = assunto.camadaAtual || 1;
-            document.getElementById('modal-assunto-camada').innerText = `Camada ${camadaAtual} (Alvo: ${getMetaText(camadaAtual)})`;
+            const cam = assunto.camadaAtual || 1;
+            document.getElementById('modal-assunto-camada').innerText = `Camada ${cam} • Meta: ${getMetaText(cam)}`;
             document.getElementById('input-feitas').value = '';
             document.getElementById('input-erros').value = '';
             document.getElementById('input-obs').value = '';
             document.getElementById('chk-enviar-caderno').checked = true;
             window.setConfianca(2);
-
             document.getElementById('modal-questoes').classList.remove('hidden');
             document.getElementById('modal-questoes').classList.add('flex');
         };
@@ -861,48 +1004,36 @@
             const enviarCaderno = document.getElementById('chk-enviar-caderno').checked;
 
             if (isNaN(feitas) || isNaN(erros) || feitas <= 0 || erros < 0 || erros > feitas) {
-                alert("Valores inválidos.");
-                return;
+                alert("Valores inválidos."); return;
             }
 
             const disc = getObjetivoAtivo().disciplinas.find(d => d.id === discId);
             const assunto = disc.assuntos.find(a => a.id === assuntoId);
-
             const acertos = feitas - erros;
-            const percentualReal = (acertos / feitas) * 100;
-            const percVisual = Math.round(percentualReal);
-            const avaliacao = avaliarProgresso(assunto, percentualReal);
+            const percReal = (acertos / feitas) * 100;
+            const percVisual = Math.round(percReal);
+            const av = avaliarProgresso(assunto, percReal);
 
             assunto.nivelConfianca = currentConfianca;
             if (!assunto.historico) assunto.historico = [];
             assunto.historico.push({
-                id: Date.now().toString(),
-                data: new Date().toISOString(),
-                camadaAplicada: assunto.camadaAtual,
-                feitas, erros, acertos, perc: percVisual, obs,
-                msgAcao: avaliacao.msgAcao,
-                confianca: currentConfianca
+                id: Date.now().toString(), data: new Date().toISOString(),
+                camadaAplicada: assunto.camadaAtual, feitas, erros, acertos,
+                perc: percVisual, obs, msgAcao: av.msgAcao, confianca: currentConfianca
             });
+            if (av.avancou) assunto.camadaAtual += 1;
+            assunto.proximaAcao = { status: av.status, msg: av.msgAcao };
 
-            if (avaliacao.avancou) assunto.camadaAtual += 1;
-            assunto.proximaAcao = { status: avaliacao.status, msg: avaliacao.msgAcao };
-
-            // Caderno de Erros Automático
             if (enviarCaderno && erros > 0) {
                 if (!baseDados.cadernoErros) baseDados.cadernoErros = [];
                 baseDados.cadernoErros.unshift({
-                    id: 'erro-' + Date.now(),
-                    data: new Date().toISOString(),
-                    disciplina: disc.nome,
-                    assunto: assunto.nome,
-                    qtdErros: erros,
-                    totalQuestoes: feitas,
-                    perc: percVisual,
-                    obs: obs || `Errou ${erros} de ${feitas} questões (${percVisual}% de acerto). Revisar pontos fracos.`,
+                    id: 'erro-' + Date.now(), data: new Date().toISOString(),
+                    disciplina: disc.nome, assunto: assunto.nome,
+                    qtdErros: erros, totalQuestoes: feitas, perc: percVisual,
+                    obs: obs || `Errou ${erros} de ${feitas} questões (${percVisual}% de acerto). Revisar tópico.`,
                     status: 'pendente'
                 });
             }
-
             fecharModal();
             salvarDados();
         };
@@ -911,30 +1042,26 @@
             const disc = getObjetivoAtivo().disciplinas.find(d => d.id === discId);
             const assunto = disc.assuntos.find(a => a.id === assuntoId);
             document.getElementById('hist-assunto-nome').innerText = `${disc.nome} — ${assunto.nome}`;
-
-            const listaHTML = document.getElementById('lista-baterias');
-            listaHTML.innerHTML = '';
+            const lista = document.getElementById('lista-baterias');
+            lista.innerHTML = '';
 
             if (assunto.historico && assunto.historico.length > 0) {
                 [...assunto.historico].reverse().forEach(bat => {
                     const dt = new Date(bat.data).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' });
                     let iConf = '';
-                    if (bat.confianca === 1) iConf = '<i data-lucide="frown" class="w-3.5 h-3.5 text-red-500 inline ml-1"></i>';
+                    if (bat.confianca === 1) iConf = '<i data-lucide="frown" class="w-3.5 h-3.5 text-rose-500 inline ml-1"></i>';
                     if (bat.confianca === 2) iConf = '<i data-lucide="meh" class="w-3.5 h-3.5 text-amber-500 inline ml-1"></i>';
                     if (bat.confianca === 3) iConf = '<i data-lucide="smile" class="w-3.5 h-3.5 text-emerald-500 inline ml-1"></i>';
-
-                    listaHTML.innerHTML += `
-                        <div class="bg-white border border-slate-200 rounded-xl p-3.5 text-sm relative pr-10">
-                            <button onclick="excluirBateria('${disc.id}', '${assunto.id}', '${bat.id}')" class="absolute top-3.5 right-3.5 text-slate-300 hover:text-red-500 transition" title="Apagar aferição">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
+                    lista.innerHTML += `
+                        <div class="bg-white border border-slate-200 rounded-xl p-4 text-sm relative pr-10">
+                            <button onclick="excluirBateria('${disc.id}', '${assunto.id}', '${bat.id}')" class="absolute top-3.5 right-3.5 text-slate-300 hover:text-rose-500 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                             <div class="flex justify-between items-center mb-1.5">
-                                <span class="font-semibold text-xs text-slate-700 bg-slate-100 px-2 py-0.5 rounded">C${bat.camadaAplicada} &bull; ${dt} ${iConf}</span>
-                                <span class="font-bold text-blue-600 text-base tabular-nums">${bat.perc}%</span>
+                                <span class="font-semibold text-xs text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">C${bat.camadaAplicada} &bull; ${dt} ${iConf}</span>
+                                <span class="font-bold text-[#7C1D2E] text-base tabular-nums">${bat.perc}%</span>
                             </div>
                             <div class="flex gap-4 text-xs text-slate-500 mb-2 tabular-nums">
                                 <span>Feitas: <b class="text-slate-700">${bat.feitas}</b></span>
-                                <span>Erros: <b class="text-red-600">${bat.erros}</b></span>
+                                <span>Erros: <b class="text-rose-600">${bat.erros}</b></span>
                             </div>
                             <p class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100">${bat.msgAcao}</p>
                             ${bat.obs ? `<p class="text-xs text-slate-500 italic mt-2 flex items-start gap-1.5"><i data-lucide="message-square" class="w-3.5 h-3.5 mt-0.5 shrink-0"></i> ${bat.obs}</p>` : ''}
@@ -942,7 +1069,7 @@
                     `;
                 });
             } else {
-                listaHTML.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Sem aferições registradas.</p>`;
+                lista.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Sem aferições registradas.</p>`;
             }
             document.getElementById('modal-historico').classList.remove('hidden');
             document.getElementById('modal-historico').classList.add('flex');
@@ -954,7 +1081,7 @@
             document.getElementById('modal-historico').classList.remove('flex');
         };
 
-        // --- CICLO DE ESTUDO & CRONÔMETRO ---
+        // --- CRONÔMETRO & CONTROLE DO CICLO ---
         function formatarTempo(seg) {
             const h = String(Math.floor(seg / 3600)).padStart(2, '0');
             const m = String(Math.floor((seg % 3600) / 60)).padStart(2, '0');
@@ -965,8 +1092,7 @@
         window.toggleTimer = () => {
             const btn = document.getElementById('btn-timer-toggle');
             if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
+                clearInterval(timerInterval); timerInterval = null;
                 btn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i> Retomar`;
             } else {
                 timerInterval = setInterval(() => {
@@ -989,7 +1115,7 @@
         window.concluirBlocoCiclo = () => {
             const obj = getObjetivoAtivo();
             obj.cicloIndex = (obj.cicloIndex || 0) + 1;
-            if (obj.cicloIndex >= CICLO_PADRAO.length) {
+            if (obj.cicloIndex >= obj.cicloBlocos.length) {
                 obj.cicloIndex = 0;
                 obj.cicloVoltas = (obj.cicloVoltas || 0) + 1;
             }
@@ -998,8 +1124,7 @@
         };
 
         window.pularParaBloco = (idx) => {
-            const obj = getObjetivoAtivo();
-            obj.cicloIndex = idx;
+            getObjetivoAtivo().cicloIndex = idx;
             salvarDados();
         };
 
@@ -1009,11 +1134,9 @@
             ['todos', 'pendente', 'revisado', 'dominado'].forEach(s => {
                 const btn = document.getElementById('filtro-erro-' + s);
                 if (!btn) return;
-                if (s === status) {
-                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition";
-                } else {
-                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition";
-                }
+                btn.className = s === status
+                    ? "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white transition"
+                    : "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition";
             });
             atualizarTela();
         };
@@ -1024,7 +1147,7 @@
         };
 
         window.excluirErro = (id) => {
-            if (!confirm("Remover este item do Caderno de Erros?")) return;
+            if (!confirm("Remover este registro?")) return;
             baseDados.cadernoErros = (baseDados.cadernoErros || []).filter(e => e.id !== id);
             salvarDados();
         };
@@ -1046,46 +1169,42 @@
             const disciplina = document.getElementById('erro-manual-disc').value.trim();
             const assunto = document.getElementById('erro-manual-assunto').value.trim();
             const obs = document.getElementById('erro-manual-obs').value.trim();
-            if (!disciplina || !obs) { alert("Preencha pelo menos a Disciplina e o motivo do erro."); return; }
+            if (!disciplina || !obs) { alert("Preencha Disciplina e Motivo."); return; }
             if (!baseDados.cadernoErros) baseDados.cadernoErros = [];
             baseDados.cadernoErros.unshift({
-                id: 'erro-' + Date.now(),
-                data: new Date().toISOString(),
+                id: 'erro-' + Date.now(), data: new Date().toISOString(),
                 disciplina, assunto: assunto || 'Geral',
-                qtdErros: 1, totalQuestoes: 1, perc: 0,
-                obs, status: 'pendente'
+                qtdErros: 1, totalQuestoes: 1, perc: 0, obs, status: 'pendente'
             });
             fecharModalNovoErro();
             salvarDados();
         };
 
-        // --- RENDERIZAÇÃO PRINCIPAL ---
+        // --- RENDERIZAÇÃO ---
         function atualizarTela() {
             const objAtivo = getObjetivoAtivo();
             document.getElementById('label-objetivo-desktop').innerText = objAtivo.nome;
             document.getElementById('label-objetivo-mobile').innerText = objAtivo.nome;
 
-            // Atualizar Select do Dashboard mantendo escolha
+            // Filtro Dashboard
             const selectDash = document.getElementById('filtro-dash-disc');
-            const filtroAtual = selectDash ? selectDash.value : 'todas';
+            const prevVal = selectDash ? selectDash.value : 'todas';
             if (selectDash) {
                 let opts = '<option value="todas">Todas as disciplinas</option>';
-                (objAtivo.disciplinas || []).forEach(d => {
-                    opts += `<option value="${d.id}">${d.nome}</option>`;
-                });
+                objAtivo.disciplinas.forEach(d => { opts += `<option value="${d.id}">${d.nome}</option>`; });
                 selectDash.innerHTML = opts;
-                if ([...selectDash.options].some(o => o.value === filtroAtual)) selectDash.value = filtroAtual;
+                if ([...selectDash.options].some(o => o.value === prevVal)) selectDash.value = prevVal;
             }
-            const filtroSelecionado = selectDash ? selectDash.value : 'todas';
+            const filtroSel = selectDash ? selectDash.value : 'todas';
 
             let kpiFeitas = 0, kpiErros = 0, kpiC3 = 0, kpiAlertas = 0;
             const listaHTML = document.getElementById('lista-disciplinas');
             let detalhadoHtml = '';
             listaHTML.innerHTML = '';
 
-            if (!objAtivo.disciplinas || objAtivo.disciplinas.length === 0) {
+            if (!objAtivo.disciplinas.length) {
                 listaHTML.innerHTML = `
-                    <div class="bg-white border border-dashed border-slate-300 rounded-xl p-10 text-center">
+                    <div class="bg-white border border-dashed border-slate-300 rounded-2xl p-12 text-center">
                         <i data-lucide="folder-plus" class="w-8 h-8 text-slate-300 mx-auto mb-2"></i>
                         <p class="text-sm font-semibold text-slate-600">Nenhuma disciplina cadastrada</p>
                         <p class="text-xs text-slate-400 mt-1">Clique em "Nova Disciplina" acima para começar.</p>
@@ -1093,50 +1212,40 @@
                 `;
             }
 
-            (objAtivo.disciplinas || []).forEach(disc => {
+            objAtivo.disciplinas.forEach(disc => {
                 let htmlAssuntos = '';
                 let discFeitas = 0, discErros = 0, dC1 = 0, dC2 = 0, dC3 = 0;
 
                 (disc.assuntos || []).forEach(assunto => {
                     let aFeitas = 0, aErros = 0;
-                    if (assunto.historico) { assunto.historico.forEach(h => { aFeitas += h.feitas; aErros += h.erros; }); }
+                    (assunto.historico || []).forEach(h => { aFeitas += h.feitas; aErros += h.erros; });
 
                     kpiFeitas += aFeitas; kpiErros += aErros;
                     discFeitas += aFeitas; discErros += aErros;
 
                     const cam = assunto.camadaAtual || 1;
-                    if (cam === 1) dC1++;
-                    else if (cam === 2) dC2++;
-                    else { dC3++; kpiC3++; }
-
+                    if (cam === 1) dC1++; else if (cam === 2) dC2++; else { dC3++; kpiC3++; }
                     if (assunto.proximaAcao?.status === 'alerta') kpiAlertas++;
 
                     const aPerc = aFeitas > 0 ? Math.round(((aFeitas - aErros) / aFeitas) * 100) : 0;
-                    const cClasse = `camada-${cam}`;
                     const corAcao = assunto.proximaAcao ? `status-${assunto.proximaAcao.status}` : 'status-neutro';
 
                     htmlAssuntos += `
-                        <div class="bg-white border border-slate-200 rounded-lg p-3.5 hover:border-slate-300 transition relative flex flex-col justify-between">
+                        <div class="bg-white border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition relative flex flex-col justify-between">
                             <div>
                                 <div class="flex justify-between items-start gap-2 mb-1.5 pr-6">
                                     <div class="flex items-start gap-2 min-w-0">
-                                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border shrink-0 mt-0.5 ${cClasse}">C${cam}</span>
-                                        <h4 class="font-semibold text-slate-800 text-sm leading-snug">${assunto.nome}</h4>
+                                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md border shrink-0 mt-0.5 camada-${cam}">C${cam}</span>
+                                        <h4 class="font-semibold text-slate-900 text-sm leading-snug">${assunto.nome}</h4>
                                     </div>
-                                    <span class="text-[11px] font-bold text-slate-600 bg-slate-50 px-1.5 py-0.5 rounded border border-slate-100 tabular-nums shrink-0">${aPerc}%</span>
+                                    <span class="text-xs font-bold text-slate-700 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100 tabular-nums shrink-0">${aPerc}%</span>
                                 </div>
-                                <button onclick="excluirAssunto('${disc.id}', '${assunto.id}')" class="absolute top-3 right-3 text-slate-300 hover:text-red-500 transition" title="Excluir assunto">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                </button>
-                                <p class="text-[11px] ${corAcao} mb-3 flex items-center gap-1"><i data-lucide="activity" class="w-3 h-3 shrink-0"></i> <span class="truncate">${assunto.proximaAcao?.msg || 'Sem dados'}</span></p>
+                                <button onclick="excluirAssunto('${disc.id}', '${assunto.id}')" class="absolute top-3.5 right-3.5 text-slate-300 hover:text-rose-500 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                                <p class="text-xs ${corAcao} mb-3 flex items-center gap-1.5"><i data-lucide="activity" class="w-3.5 h-3.5 shrink-0"></i> <span class="truncate">${assunto.proximaAcao?.msg || 'Sem dados'}</span></p>
                             </div>
                             <div class="flex gap-2">
-                                <button onclick="abrirModalHistorico('${disc.id}', '${assunto.id}')" class="flex-1 bg-slate-50 border border-slate-200 hover:bg-slate-100 py-1.5 rounded-lg text-xs font-medium text-slate-600 transition">
-                                    Histórico (${(assunto.historico || []).length})
-                                </button>
-                                <button onclick="abrirModalQuestoes('${disc.id}', '${assunto.id}')" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-1.5 rounded-lg text-xs font-semibold transition">
-                                    Aferir
-                                </button>
+                                <button onclick="abrirModalHistorico('${disc.id}', '${assunto.id}')" class="flex-1 bg-slate-50 border border-slate-200 hover:bg-slate-100 py-1.5 rounded-lg text-xs font-medium text-slate-600 transition">Histórico (${(assunto.historico || []).length})</button>
+                                <button onclick="abrirModalQuestoes('${disc.id}', '${assunto.id}')" class="flex-1 btn-brand py-1.5 rounded-lg text-xs font-semibold transition">Aferir</button>
                             </div>
                         </div>
                     `;
@@ -1147,49 +1256,47 @@
                 const discAcertos = discFeitas - discErros;
 
                 listaHTML.innerHTML += `
-                    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
-                        <div class="px-4 py-3.5 flex justify-between items-center gap-3 cursor-pointer hover:bg-slate-50 transition" onclick="toggleDisciplina('${disc.id}')">
-                            <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                        <div class="px-5 py-4 flex justify-between items-center gap-3 cursor-pointer hover:bg-slate-50 transition" onclick="toggleDisciplina('${disc.id}')">
+                            <div class="flex items-center gap-3 min-w-0">
                                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform shrink-0 ${estaAberta ? 'rotate-180' : ''}"></i>
-                                <h3 class="font-bold text-slate-900 text-sm md:text-base truncate">${disc.nome}</h3>
-                                <span class="hidden sm:inline-block text-[11px] font-medium text-slate-400 tabular-nums">${(disc.assuntos || []).length} assuntos</span>
+                                <h3 class="font-bold text-slate-900 text-sm md:text-[15px] truncate">${disc.nome}</h3>
+                                <span class="hidden sm:inline-block text-xs text-slate-400 tabular-nums">${(disc.assuntos || []).length} assuntos</span>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <button onclick="event.stopPropagation(); abrirModalMigrar('${disc.id}')" class="bg-slate-100 hover:bg-emerald-50 text-slate-500 hover:text-emerald-600 p-1.5 rounded-md transition" title="Migrar matéria"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
-                                <button onclick="adicionarAssunto('${disc.id}', event)" class="bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 px-2.5 py-1.5 rounded-md transition text-xs font-semibold flex items-center gap-1"><i data-lucide="plus" class="w-3.5 h-3.5"></i> Assunto</button>
-                                <button onclick="excluirDisciplina('${disc.id}', event)" class="bg-slate-100 hover:bg-red-50 text-slate-400 hover:text-red-500 p-1.5 rounded-md transition" title="Excluir disciplina"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                                <button onclick="event.stopPropagation(); abrirModalMigrar('${disc.id}')" class="bg-slate-100 hover:bg-emerald-50 text-slate-500 hover:text-emerald-700 p-2 rounded-lg transition" title="Migrar matéria"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+                                <button onclick="adicionarAssunto('${disc.id}', event)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition text-xs font-semibold flex items-center gap-1"><i data-lucide="plus" class="w-3.5 h-3.5"></i> Assunto</button>
+                                <button onclick="excluirDisciplina('${disc.id}', event)" class="bg-slate-100 hover:bg-rose-50 text-slate-400 hover:text-rose-600 p-2 rounded-lg transition" title="Excluir disciplina"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                             </div>
                         </div>
-                        <div class="${estaAberta ? 'grid grid-cols-1 md:grid-cols-2 gap-3' : 'hidden'} bg-slate-50 border-t border-slate-100 p-3.5">
-                            ${htmlAssuntos || '<p class="text-xs text-slate-400 text-center py-4 col-span-full">Nenhum assunto cadastrado nesta disciplina.</p>'}
+                        <div class="${estaAberta ? 'grid grid-cols-1 md:grid-cols-2 gap-3.5' : 'hidden'} bg-slate-50/70 border-t border-slate-100 p-4">
+                            ${htmlAssuntos || '<p class="text-xs text-slate-400 text-center py-4 col-span-full">Nenhum assunto cadastrado.</p>'}
                         </div>
                     </div>
                 `;
 
-                // Dashboard por Disciplina
-                if (filtroSelecionado === 'todas' || filtroSelecionado === disc.id) {
-                    const corBarra = discFeitas === 0 ? 'bg-slate-200' : (discPerc >= 85 ? 'bg-emerald-500' : (discPerc >= 75 ? 'bg-amber-500' : 'bg-red-500'));
-                    const corTexto = discFeitas === 0 ? 'text-slate-400' : (discPerc >= 85 ? 'text-emerald-600' : (discPerc >= 75 ? 'text-amber-600' : 'text-red-600'));
-
+                if (filtroSel === 'todas' || filtroSel === disc.id) {
+                    const corBarra = discFeitas === 0 ? 'bg-slate-200' : (discPerc >= 85 ? 'bg-emerald-600' : (discPerc >= 75 ? 'bg-amber-500' : 'bg-rose-600'));
+                    const corTexto = discFeitas === 0 ? 'text-slate-400' : (discPerc >= 85 ? 'text-emerald-700' : (discPerc >= 75 ? 'text-amber-600' : 'text-rose-600'));
                     detalhadoHtml += `
-                        <div onclick="document.getElementById('filtro-dash-disc').value='${disc.id}'; atualizarTela();" class="bg-white border border-slate-200 hover:border-slate-300 rounded-xl p-5 cursor-pointer transition">
+                        <div onclick="document.getElementById('filtro-dash-disc').value='${disc.id}'; atualizarTela();" class="bg-white border border-slate-200 hover:border-slate-300 rounded-2xl p-5 cursor-pointer transition">
                             <div class="flex justify-between items-start gap-3 mb-3">
                                 <h4 class="font-bold text-slate-900 text-sm">${disc.nome}</h4>
                                 <span class="text-xl font-bold tabular-nums ${corTexto}">${discPerc}%</span>
                             </div>
-                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-3">
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-3.5">
                                 <div class="h-full ${corBarra} rounded-full transition-all" style="width: ${discPerc}%"></div>
                             </div>
                             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 tabular-nums">
                                 <div class="flex gap-3">
                                     <span>Feitas: <b class="text-slate-800">${discFeitas}</b></span>
-                                    <span>Acertos: <b class="text-emerald-600">${discAcertos}</b></span>
-                                    <span>Erros: <b class="text-red-600">${discErros}</b></span>
+                                    <span>Acertos: <b class="text-emerald-700">${discAcertos}</b></span>
+                                    <span>Erros: <b class="text-rose-600">${discErros}</b></span>
                                 </div>
                                 <div class="flex gap-1 text-[10px] font-bold">
-                                    <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-100">C1: ${dC1}</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-100">C2: ${dC2}</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-100">C3: ${dC3}</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">C1: ${dC1}</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">C2: ${dC2}</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">C3: ${dC3}</span>
                                 </div>
                             </div>
                         </div>
@@ -1197,14 +1304,14 @@
                 }
             });
 
-            document.getElementById('desempenho-detalhado').innerHTML = detalhadoHtml || '<p class="text-sm text-slate-400 text-center py-8 col-span-full bg-white border border-slate-200 rounded-xl">Cadastre conteúdos para ver o dashboard por disciplina.</p>';
+            document.getElementById('desempenho-detalhado').innerHTML = detalhadoHtml || '<p class="text-sm text-slate-400 text-center py-8 col-span-full bg-white border border-slate-200 rounded-2xl">Cadastre disciplinas na aba Conteúdos para visualizar o dashboard.</p>';
 
-            // Detalhe dos assuntos quando uma disciplina está filtrada no Dashboard
-            const contAssuntos = document.getElementById('container-assuntos-dash');
-            if (filtroSelecionado !== 'todas') {
-                const discSel = (objAtivo.disciplinas || []).find(d => d.id === filtroSelecionado);
+            // Drill-down de assuntos no Dashboard
+            const contAss = document.getElementById('container-assuntos-dash');
+            if (filtroSel !== 'todas') {
+                const discSel = objAtivo.disciplinas.find(d => d.id === filtroSel);
                 if (discSel) {
-                    contAssuntos.classList.remove('hidden');
+                    contAss.classList.remove('hidden');
                     document.getElementById('titulo-assuntos-dash').innerText = `Assuntos — ${discSel.nome}`;
                     let rows = '';
                     (discSel.assuntos || []).forEach(a => {
@@ -1212,26 +1319,22 @@
                         (a.historico || []).forEach(h => { f += h.feitas; e += h.erros; });
                         const p = f > 0 ? Math.round(((f - e) / f) * 100) : 0;
                         rows += `
-                            <div class="flex items-center justify-between px-4 py-3 text-sm">
+                            <div class="flex items-center justify-between px-5 py-3.5 text-sm">
                                 <div class="flex items-center gap-2.5 min-w-0">
                                     <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border camada-${a.camadaAtual || 1}">C${a.camadaAtual || 1}</span>
                                     <span class="font-medium text-slate-800 truncate">${a.nome}</span>
                                 </div>
                                 <div class="flex items-center gap-4 text-xs text-slate-500 tabular-nums shrink-0">
                                     <span>${f} feitas</span>
-                                    <span class="text-red-500">${e} erros</span>
+                                    <span class="text-rose-600">${e} erros</span>
                                     <span class="font-bold text-slate-900 w-10 text-right">${p}%</span>
                                 </div>
                             </div>
                         `;
                     });
-                    document.getElementById('lista-assuntos-dash').innerHTML = rows || '<p class="text-xs text-slate-400 p-4 text-center">Nenhum assunto cadastrado.</p>';
-                } else {
-                    contAssuntos.classList.add('hidden');
-                }
-            } else {
-                contAssuntos.classList.add('hidden');
-            }
+                    document.getElementById('lista-assuntos-dash').innerHTML = rows || '<p class="text-xs text-slate-400 p-5 text-center">Nenhum assunto cadastrado.</p>';
+                } else contAss.classList.add('hidden');
+            } else contAss.classList.add('hidden');
 
             // KPIs
             const kpiPercGeral = kpiFeitas > 0 ? Math.round(((kpiFeitas - kpiErros) / kpiFeitas) * 100) : 0;
@@ -1240,72 +1343,78 @@
             document.getElementById('kpi-c3').innerText = kpiC3;
             document.getElementById('kpi-alerta').innerText = kpiAlertas;
 
-            // Render Ciclo de Estudo
+            // Ciclo de Estudo
+            const blocos = objAtivo.cicloBlocos;
             const idxAtual = objAtivo.cicloIndex || 0;
-            const blocoAtual = CICLO_PADRAO[idxAtual] || CICLO_PADRAO[0];
+            const blocoAtual = blocos[idxAtual] || blocos[0];
+
+            document.getElementById('dash-ciclo-label').innerText = `Próximo bloco • ${String(idxAtual + 1).padStart(2, '0')} de ${String(blocos.length).padStart(2, '0')}`;
+            document.getElementById('dash-ciclo-materia').innerText = `${blocoAtual.materia} (${blocoAtual.duracao})`;
+
             document.getElementById('ciclo-voltas').innerText = objAtivo.cicloVoltas || 0;
-            document.getElementById('ciclo-bloco-num').innerText = `Bloco ${String(idxAtual + 1).padStart(2, '0')} de ${String(CICLO_PADRAO.length).padStart(2, '0')}`;
+            document.getElementById('ciclo-bloco-num').innerText = `Bloco ${String(idxAtual + 1).padStart(2, '0')} de ${String(blocos.length).padStart(2, '0')}`;
             document.getElementById('ciclo-bloco-materia').innerText = blocoAtual.materia;
-            document.getElementById('ciclo-bloco-meta').innerText = `Duração sugerida: ${blocoAtual.duracao} • ${blocoAtual.foco}`;
+            document.getElementById('ciclo-bloco-meta').innerText = `Duração sugerida: ${blocoAtual.duracao} • ${blocoAtual.foco || 'Foco livre'}`;
+            document.getElementById('ciclo-resumo-total').innerText = `${blocos.length} blocos no ciclo`;
 
             let cicloHtml = '';
-            CICLO_PADRAO.forEach((b, i) => {
+            blocos.forEach((b, i) => {
                 const isAtual = i === idxAtual;
                 const isFeito = i < idxAtual;
                 cicloHtml += `
-                    <button onclick="pularParaBloco(${i})" class="text-left p-4 rounded-xl border transition ${isAtual ? 'bg-blue-50 border-blue-300 ring-1 ring-blue-200' : (isFeito ? 'bg-slate-50 border-slate-200 opacity-70' : 'bg-white border-slate-200 hover:border-slate-300')}">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="text-[10px] font-bold uppercase tracking-wider ${isAtual ? 'text-blue-600' : 'text-slate-400'}">Bloco ${String(i + 1).padStart(2, '0')}</span>
-                            <span class="text-[11px] font-semibold tabular-nums ${isAtual ? 'text-blue-700' : 'text-slate-500'}">${b.duracao}</span>
+                    <button onclick="pularParaBloco(${i})" class="text-left p-4 rounded-2xl border transition ${isAtual ? 'bg-[#FDF2F4] border-[#7C1D2E] ring-1 ring-[#7C1D2E]/20' : (isFeito ? 'bg-slate-50 border-slate-200 opacity-65' : 'bg-white border-slate-200 hover:border-slate-300')}">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider ${isAtual ? 'text-[#7C1D2E]' : 'text-slate-400'}">Bloco ${String(i + 1).padStart(2, '0')}</span>
+                            <span class="text-[11px] font-semibold tabular-nums ${isAtual ? 'text-[#7C1D2E]' : 'text-slate-500'}">${b.duracao}</span>
                         </div>
                         <p class="font-bold text-sm text-slate-900">${b.materia}</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5 truncate">${b.foco}</p>
+                        <p class="text-xs text-slate-500 mt-1 truncate">${b.foco || 'Estudo e questões'}</p>
                     </button>
                 `;
             });
             document.getElementById('lista-ciclo-blocos').innerHTML = cicloHtml;
 
-            // Render Caderno de Erros
+            // Caderno de Erros
             const todosErros = baseDados.cadernoErros || [];
             const pendentes = todosErros.filter(e => e.status === 'pendente').length;
-            const badgeDesktop = document.getElementById('badge-erros-desktop');
-            if (pendentes > 0) { badgeDesktop.innerText = pendentes; badgeDesktop.classList.remove('hidden'); }
-            else { badgeDesktop.classList.add('hidden'); }
+            const badge = document.getElementById('badge-erros-desktop');
+            if (pendentes > 0) { badge.innerText = pendentes; badge.classList.remove('hidden'); }
+            else badge.classList.add('hidden');
 
             const filtrados = filtroErros === 'todos' ? todosErros : todosErros.filter(e => e.status === filtroErros);
             let errosHtml = '';
             filtrados.forEach(e => {
                 const dt = new Date(e.data).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' });
-                const corStatus = e.status === 'dominado' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : (e.status === 'revisado' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-red-50 text-red-700 border-red-200');
+                const corStatus = e.status === 'dominado'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : (e.status === 'revisado' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-rose-50 text-rose-700 border-rose-200');
                 errosHtml += `
-                    <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div class="space-y-1 min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${corStatus}">${e.status}</span>
-                                <span class="text-xs font-bold text-slate-800">${e.disciplina}</span>
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${corStatus}">${e.status}</span>
+                                <span class="text-xs font-bold text-slate-900">${e.disciplina}</span>
                                 <span class="text-xs text-slate-400">&bull; ${e.assunto}</span>
                                 <span class="text-[11px] text-slate-400 tabular-nums">&bull; ${dt}</span>
                             </div>
                             <p class="text-sm text-slate-600">${e.obs}</p>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <select onchange="mudarStatusErro('${e.id}', this.value)" class="text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-slate-700 focus:outline-none">
+                        <div class="flex items-center gap-2 shrink-0">
+                            <select onchange="mudarStatusErro('${e.id}', this.value)" class="text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none">
                                 <option value="pendente" ${e.status === 'pendente' ? 'selected' : ''}>Pendente</option>
                                 <option value="revisado" ${e.status === 'revisado' ? 'selected' : ''}>Revisado</option>
                                 <option value="dominado" ${e.status === 'dominado' ? 'selected' : ''}>Dominado</option>
                             </select>
-                            <button onclick="excluirErro('${e.id}')" class="p-1.5 text-slate-300 hover:text-red-500 transition" title="Excluir registro">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
+                            <button onclick="excluirErro('${e.id}')" class="p-1.5 text-slate-300 hover:text-rose-500 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                         </div>
                     </div>
                 `;
             });
             document.getElementById('lista-caderno-erros').innerHTML = errosHtml || `
-                <div class="bg-white border border-dashed border-slate-300 rounded-xl p-10 text-center">
-                    <i data-lucide="check-circle-2" class="w-8 h-8 text-emerald-400 mx-auto mb-2"></i>
-                    <p class="text-sm font-semibold text-slate-600">Nenhum erro nesta visualização</p>
-                    <p class="text-xs text-slate-400 mt-1">Ao aferir uma bateria com erros, o registro aparece aqui automaticamente.</p>
+                <div class="bg-white border border-dashed border-slate-300 rounded-2xl p-12 text-center">
+                    <i data-lucide="check-circle-2" class="w-8 h-8 text-emerald-500 mx-auto mb-2"></i>
+                    <p class="text-sm font-semibold text-slate-700">Nenhum erro nesta visualização</p>
+                    <p class="text-xs text-slate-400 mt-1">Os erros de suas aferições aparecem aqui automaticamente.</p>
                 </div>
             `;
 
