@@ -699,7 +699,7 @@
                         <div class="flex items-center gap-1 shrink-0">
                             <button onclick="moverBlocoCiclo(${idx}, -1)" class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg" title="Subir"><i data-lucide="arrow-up" class="w-3.5 h-3.5"></i></button>
                             <button onclick="moverBlocoCiclo(${idx}, 1)" class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg" title="Descer"><i data-lucide="arrow-down" class="w-3.5 h-3.5"></i></button>
-                            <button onclick="excluirBlocoCiclo(${idx})" class="p-1.5 text-slate-300 hover:text-rose-600 hover:bg-rose-50 rounded-lg" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            <button onclick="excluirBlocoCiclo(${idx}, true)" class="p-1.5 text-slate-300 hover:text-rose-600 hover:bg-rose-50 rounded-lg" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                         </div>
                     </div>
                 `;
@@ -740,13 +740,21 @@
             renderConfigCiclo();
         };
 
-        window.excluirBlocoCiclo = (idx) => {
+        window.excluirBlocoCiclo = (idx, pedirConfirmacao = false) => {
             const obj = getObjetivoAtivo();
-            if (obj.cicloBlocos.length <= 1) { alert("O ciclo precisa ter pelo menos 1 bloco."); return; }
+            if (obj.cicloBlocos.length <= 1) {
+                alert("O ciclo precisa ter pelo menos 1 bloco.");
+                return;
+            }
+            const nome = obj.cicloBlocos[idx]?.materia || "este bloco";
+            if (pedirConfirmacao && !confirm(`Excluir "${nome}" do ciclo?`)) return;
+
             obj.cicloBlocos.splice(idx, 1);
             if (obj.cicloIndex >= obj.cicloBlocos.length) obj.cicloIndex = 0;
             salvarDados();
-            renderConfigCiclo();
+            if (!document.getElementById('modal-config-ciclo').classList.contains('hidden')) {
+                renderConfigCiclo();
+            }
         };
 
         window.restaurarCicloPadrao = () => {
@@ -1386,14 +1394,17 @@
                 const isAtual = i === idxAtual;
                 const isFeito = i < idxAtual;
                 cicloHtml += `
-                    <button onclick="pularParaBloco(${i})" class="text-left p-4 rounded-2xl border transition ${isAtual ? 'bg-[#FDF2F4] border-[#7C1D2E] ring-1 ring-[#7C1D2E]/20' : (isFeito ? 'bg-slate-50 border-slate-200 opacity-65' : 'bg-white border-slate-200 hover:border-slate-300')}">
-                        <div class="flex items-center justify-between mb-1.5">
+                    <div onclick="pularParaBloco(${i})" class="relative group text-left p-4 rounded-2xl border cursor-pointer transition ${isAtual ? 'bg-[#FDF2F4] border-[#7C1D2E] ring-1 ring-[#7C1D2E]/20' : (isFeito ? 'bg-slate-50 border-slate-200 opacity-65' : 'bg-white border-slate-200 hover:border-slate-300')}">
+                        <button onclick="event.stopPropagation(); excluirBlocoCiclo(${i}, true)" class="absolute top-3 right-3 p-1.5 rounded-lg text-slate-300 hover:text-rose-600 hover:bg-rose-50 transition" title="Excluir bloco do ciclo">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <div class="flex items-center justify-between mb-1.5 pr-7">
                             <span class="text-[10px] font-bold uppercase tracking-wider ${isAtual ? 'text-[#7C1D2E]' : 'text-slate-400'}">Bloco ${String(i + 1).padStart(2, '0')}</span>
                             <span class="text-[11px] font-semibold tabular-nums ${isAtual ? 'text-[#7C1D2E]' : 'text-slate-500'}">${b.duracao}</span>
                         </div>
-                        <p class="font-bold text-sm text-slate-900">${b.materia}</p>
+                        <p class="font-bold text-sm text-slate-900 pr-5">${b.materia}</p>
                         <p class="text-xs text-slate-500 mt-1 truncate">${b.foco || 'Estudo e questões'}</p>
-                    </button>
+                    </div>
                 `;
             });
             document.getElementById('lista-ciclo-blocos').innerHTML = cicloHtml;
