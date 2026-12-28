@@ -323,7 +323,6 @@
             </div>
 
             <div class="p-6 flex-1 overflow-y-auto space-y-5">
-                <!-- Formulário adicionar novo bloco -->
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
                     <p class="text-xs font-semibold text-slate-700">Adicionar novo bloco à fila</p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -338,7 +337,6 @@
                     </div>
                 </div>
 
-                <!-- Lista editável -->
                 <div>
                     <div class="flex items-center justify-between mb-2">
                         <p class="text-xs font-semibold text-slate-700">Blocos atuais</p>
@@ -923,7 +921,7 @@
             document.getElementById('btn-conf-' + val).classList.add('btn-conf-active');
         };
 
-        // --- CONTEÚDOS ---
+        // --- CONTEÚDOS (COM EDIÇÃO DE DISCIPLINA E ASSUNTO) ---
         window.toggleDisciplina = (id) => {
             if (disciplinasAbertas.has(id)) disciplinasAbertas.delete(id);
             else disciplinasAbertas.add(id);
@@ -935,6 +933,17 @@
             if (!nome || !nome.trim()) return;
             getObjetivoAtivo().disciplinas.push({ id: Date.now().toString(), nome: nome.trim(), assuntos: [] });
             salvarDados();
+        };
+
+        window.editarDisciplina = (discId, event) => {
+            if (event) event.stopPropagation();
+            const disc = getObjetivoAtivo().disciplinas.find(d => d.id === discId);
+            if (!disc) return;
+            const novoNome = prompt("Editar nome da disciplina:", disc.nome);
+            if (novoNome && novoNome.trim() && novoNome.trim() !== disc.nome) {
+                disc.nome = novoNome.trim();
+                salvarDados();
+            }
         };
 
         window.excluirDisciplina = (discId, event) => {
@@ -956,6 +965,17 @@
             });
             disciplinasAbertas.add(discId);
             salvarDados();
+        };
+
+        window.editarAssunto = (discId, assuntoId) => {
+            const disc = getObjetivoAtivo().disciplinas.find(d => d.id === discId);
+            const assunto = disc?.assuntos.find(a => a.id === assuntoId);
+            if (!assunto) return;
+            const novoNome = prompt("Editar nome do assunto:", assunto.nome);
+            if (novoNome && novoNome.trim() && novoNome.trim() !== assunto.nome) {
+                assunto.nome = novoNome.trim();
+                salvarDados();
+            }
         };
 
         window.excluirAssunto = (discId, assuntoId) => {
@@ -1233,14 +1253,17 @@
                     htmlAssuntos += `
                         <div class="bg-white border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition relative flex flex-col justify-between">
                             <div>
-                                <div class="flex justify-between items-start gap-2 mb-1.5 pr-6">
+                                <div class="flex justify-between items-start gap-2 mb-1.5 pr-12">
                                     <div class="flex items-start gap-2 min-w-0">
                                         <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md border shrink-0 mt-0.5 camada-${cam}">C${cam}</span>
                                         <h4 class="font-semibold text-slate-900 text-sm leading-snug">${assunto.nome}</h4>
                                     </div>
                                     <span class="text-xs font-bold text-slate-700 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100 tabular-nums shrink-0">${aPerc}%</span>
                                 </div>
-                                <button onclick="excluirAssunto('${disc.id}', '${assunto.id}')" class="absolute top-3.5 right-3.5 text-slate-300 hover:text-rose-500 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                                <div class="absolute top-3 right-3 flex items-center gap-0.5">
+                                    <button onclick="editarAssunto('${disc.id}', '${assunto.id}')" class="p-1 text-slate-300 hover:text-slate-700 transition" title="Editar assunto"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                                    <button onclick="excluirAssunto('${disc.id}', '${assunto.id}')" class="p-1 text-slate-300 hover:text-rose-500 transition" title="Excluir assunto"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                                </div>
                                 <p class="text-xs ${corAcao} mb-3 flex items-center gap-1.5"><i data-lucide="activity" class="w-3.5 h-3.5 shrink-0"></i> <span class="truncate">${assunto.proximaAcao?.msg || 'Sem dados'}</span></p>
                             </div>
                             <div class="flex gap-2">
@@ -1264,6 +1287,7 @@
                                 <span class="hidden sm:inline-block text-xs text-slate-400 tabular-nums">${(disc.assuntos || []).length} assuntos</span>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="editarDisciplina('${disc.id}', event)" class="bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 p-2 rounded-lg transition" title="Editar nome da disciplina"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
                                 <button onclick="event.stopPropagation(); abrirModalMigrar('${disc.id}')" class="bg-slate-100 hover:bg-emerald-50 text-slate-500 hover:text-emerald-700 p-2 rounded-lg transition" title="Migrar matéria"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
                                 <button onclick="adicionarAssunto('${disc.id}', event)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition text-xs font-semibold flex items-center gap-1"><i data-lucide="plus" class="w-3.5 h-3.5"></i> Assunto</button>
                                 <button onclick="excluirDisciplina('${disc.id}', event)" class="bg-slate-100 hover:bg-rose-50 text-slate-400 hover:text-rose-600 p-2 rounded-lg transition" title="Excluir disciplina"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
