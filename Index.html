@@ -278,16 +278,26 @@
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Revisão ativa</p>
                     <h2 class="text-2xl font-bold text-slate-900 tracking-tight mt-0.5">Caderno de Erros</h2>
                 </div>
-                <button onclick="abrirModalNovoErro()" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition shrink-0">
-                    <i data-lucide="plus" class="w-4 h-4"></i> Adicionar Manual
-                </button>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="limparErrosDominados()" id="btn-limpar-dominados" class="hidden bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-500 px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Limpar Dominados
+                    </button>
+                    <button onclick="abrirModalNovoErro()" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Adicionar Manual
+                    </button>
+                </div>
             </div>
 
-            <div class="flex flex-wrap gap-2">
-                <button onclick="setFiltroErros('todos')" id="filtro-erro-todos" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white transition">Todos</button>
-                <button onclick="setFiltroErros('pendente')" id="filtro-erro-pendente" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Pendentes</button>
-                <button onclick="setFiltroErros('revisado')" id="filtro-erro-revisado" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Revisados</button>
-                <button onclick="setFiltroErros('dominado')" id="filtro-erro-dominado" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Dominados</button>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="setFiltroErros('todos')" id="filtro-erro-todos" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white transition">Todos</button>
+                    <button onclick="setFiltroErros('pendente')" id="filtro-erro-pendente" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Pendentes</button>
+                    <button onclick="setFiltroErros('revisado')" id="filtro-erro-revisado" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Revisados</button>
+                    <button onclick="setFiltroErros('dominado')" id="filtro-erro-dominado" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Dominados</button>
+                </div>
+                <select id="filtro-erro-disc" onchange="atualizarTela()" class="bg-white border border-slate-200 text-slate-700 text-xs font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-slate-200">
+                    <option value="todas">Todas as disciplinas</option>
+                </select>
             </div>
 
             <div id="lista-caderno-erros" class="space-y-3"></div>
@@ -446,6 +456,15 @@
                     <input type="text" id="input-obs" placeholder="Ex: Errei conectivo concessivo..." class="w-full bg-slate-50 border border-slate-200 text-slate-700 rounded-xl p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-200">
                 </div>
 
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1.5">Causa do erro (para o Caderno)</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="window.setCausaAfericao('teoria')" id="btn-causa-af-teoria" class="py-1.5 rounded-lg border text-xs font-semibold bg-slate-50 border-slate-200 text-slate-600 transition">Teoria</button>
+                        <button type="button" onclick="window.setCausaAfericao('pegadinha')" id="btn-causa-af-pegadinha" class="py-1.5 rounded-lg border text-xs font-semibold bg-amber-50 border-amber-300 text-amber-800 transition">Pegadinha</button>
+                        <button type="button" onclick="window.setCausaAfericao('atencao')" id="btn-causa-af-atencao" class="py-1.5 rounded-lg border text-xs font-semibold bg-slate-50 border-slate-200 text-slate-600 transition">Atenção</button>
+                    </div>
+                </div>
+
                 <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
                     <input type="checkbox" id="chk-enviar-caderno" checked class="w-4 h-4 accent-[#7C1D2E] rounded">
                     Enviar erros automaticamente para o Caderno de Erros
@@ -474,14 +493,15 @@
         </div>
     </div>
 
-    <!-- Modal Novo Erro Manual -->
+    <!-- Modal Novo / Editar Erro -->
     <div id="modal-novo-erro" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden my-auto border border-slate-200">
             <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
-                <h3 class="font-bold text-slate-900">Novo Registro de Erro</h3>
+                <h3 id="modal-erro-titulo" class="font-bold text-slate-900">Novo Registro de Erro</h3>
                 <button onclick="fecharModalNovoErro()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <div class="p-5 space-y-4">
+                <input type="hidden" id="erro-edit-id">
                 <div>
                     <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Disciplina</label>
                     <input type="text" id="erro-manual-disc" placeholder="Ex: Língua Portuguesa" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-sm focus:outline-none">
@@ -489,6 +509,14 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Assunto</label>
                     <input type="text" id="erro-manual-assunto" placeholder="Ex: Conectivos" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-sm focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1.5">Tipo / Causa do Erro</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="window.setCausaModalErro('teoria')" id="btn-causa-me-teoria" class="py-1.5 rounded-lg border text-xs font-semibold bg-slate-50 border-slate-200 text-slate-600 transition">Teoria</button>
+                        <button type="button" onclick="window.setCausaModalErro('pegadinha')" id="btn-causa-me-pegadinha" class="py-1.5 rounded-lg border text-xs font-semibold bg-amber-50 border-amber-300 text-amber-800 transition">Pegadinha</button>
+                        <button type="button" onclick="window.setCausaModalErro('atencao')" id="btn-causa-me-atencao" class="py-1.5 rounded-lg border text-xs font-semibold bg-slate-50 border-slate-200 text-slate-600 transition">Atenção</button>
+                    </div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Motivo do erro / Regra</label>
@@ -545,6 +573,8 @@
 
         let disciplinasAbertas = new Set();
         let currentConfianca = 2;
+        let currentCausaAfericao = 'pegadinha';
+        let currentCausaModalErro = 'pegadinha';
         let filtroErros = 'todos';
         let timerInterval = null;
         let timerSeconds = 0;
@@ -929,6 +959,29 @@
             document.getElementById('btn-conf-' + val).classList.add('btn-conf-active');
         };
 
+        function atualizarBotoesCausa(prefixo, causa) {
+            const estilos = {
+                teoria: 'bg-sky-50 border-sky-300 text-sky-800',
+                pegadinha: 'bg-amber-50 border-amber-300 text-amber-800',
+                atencao: 'bg-purple-50 border-purple-300 text-purple-800'
+            };
+            ['teoria', 'pegadinha', 'atencao'].forEach(c => {
+                const btn = document.getElementById(`${prefixo}-${c}`);
+                if (!btn) return;
+                btn.className = `py-1.5 rounded-lg border text-xs font-semibold transition ${c === causa ? estilos[c] : 'bg-slate-50 border-slate-200 text-slate-600'}`;
+            });
+        }
+
+        window.setCausaAfericao = (c) => {
+            currentCausaAfericao = c;
+            atualizarBotoesCausa('btn-causa-af', c);
+        };
+
+        window.setCausaModalErro = (c) => {
+            currentCausaModalErro = c;
+            atualizarBotoesCausa('btn-causa-me', c);
+        };
+
         // --- CONTEÚDOS (COM EDIÇÃO DE DISCIPLINA E ASSUNTO) ---
         window.toggleDisciplina = (id) => {
             if (disciplinasAbertas.has(id)) disciplinasAbertas.delete(id);
@@ -1014,6 +1067,7 @@
             document.getElementById('input-obs').value = '';
             document.getElementById('chk-enviar-caderno').checked = true;
             window.setConfianca(2);
+            window.setCausaAfericao('pegadinha');
             document.getElementById('modal-questoes').classList.remove('hidden');
             document.getElementById('modal-questoes').classList.add('flex');
         };
@@ -1059,6 +1113,7 @@
                     disciplina: disc.nome, assunto: assunto.nome,
                     qtdErros: erros, totalQuestoes: feitas, perc: percVisual,
                     obs: obs || `Errou ${erros} de ${feitas} questões (${percVisual}% de acerto). Revisar tópico.`,
+                    causa: currentCausaAfericao,
                     status: 'pendente'
                 });
             }
@@ -1180,10 +1235,34 @@
             salvarDados();
         };
 
+        window.limparErrosDominados = () => {
+            const qtd = (baseDados.cadernoErros || []).filter(e => e.status === 'dominado').length;
+            if (!qtd) return;
+            if (!confirm(`Remover de uma vez os ${qtd} erro(s) já dominado(s)?`)) return;
+            baseDados.cadernoErros = (baseDados.cadernoErros || []).filter(e => e.status !== 'dominado');
+            salvarDados();
+        };
+
         window.abrirModalNovoErro = () => {
+            document.getElementById('erro-edit-id').value = '';
+            document.getElementById('modal-erro-titulo').innerText = 'Novo Registro de Erro';
             document.getElementById('erro-manual-disc').value = '';
             document.getElementById('erro-manual-assunto').value = '';
             document.getElementById('erro-manual-obs').value = '';
+            window.setCausaModalErro('pegadinha');
+            document.getElementById('modal-novo-erro').classList.remove('hidden');
+            document.getElementById('modal-novo-erro').classList.add('flex');
+        };
+
+        window.editarErro = (id) => {
+            const item = (baseDados.cadernoErros || []).find(e => e.id === id);
+            if (!item) return;
+            document.getElementById('erro-edit-id').value = item.id;
+            document.getElementById('modal-erro-titulo').innerText = 'Editar Erro';
+            document.getElementById('erro-manual-disc').value = item.disciplina || '';
+            document.getElementById('erro-manual-assunto').value = item.assunto || '';
+            document.getElementById('erro-manual-obs').value = item.obs || '';
+            window.setCausaModalErro(item.causa || 'pegadinha');
             document.getElementById('modal-novo-erro').classList.remove('hidden');
             document.getElementById('modal-novo-erro').classList.add('flex');
         };
@@ -1194,16 +1273,29 @@
         };
 
         window.salvarErroManual = () => {
+            const editId = document.getElementById('erro-edit-id').value;
             const disciplina = document.getElementById('erro-manual-disc').value.trim();
             const assunto = document.getElementById('erro-manual-assunto').value.trim();
             const obs = document.getElementById('erro-manual-obs').value.trim();
             if (!disciplina || !obs) { alert("Preencha Disciplina e Motivo."); return; }
             if (!baseDados.cadernoErros) baseDados.cadernoErros = [];
-            baseDados.cadernoErros.unshift({
-                id: 'erro-' + Date.now(), data: new Date().toISOString(),
-                disciplina, assunto: assunto || 'Geral',
-                qtdErros: 1, totalQuestoes: 1, perc: 0, obs, status: 'pendente'
-            });
+
+            if (editId) {
+                const item = baseDados.cadernoErros.find(e => e.id === editId);
+                if (item) {
+                    item.disciplina = disciplina;
+                    item.assunto = assunto || 'Geral';
+                    item.obs = obs;
+                    item.causa = currentCausaModalErro;
+                }
+            } else {
+                baseDados.cadernoErros.unshift({
+                    id: 'erro-' + Date.now(), data: new Date().toISOString(),
+                    disciplina, assunto: assunto || 'Geral',
+                    qtdErros: 1, totalQuestoes: 1, perc: 0, obs,
+                    causa: currentCausaModalErro, status: 'pendente'
+                });
+            }
             fecharModalNovoErro();
             salvarDados();
         };
@@ -1412,35 +1504,72 @@
             // Caderno de Erros
             const todosErros = baseDados.cadernoErros || [];
             const pendentes = todosErros.filter(e => e.status === 'pendente').length;
+            const dominados = todosErros.filter(e => e.status === 'dominado').length;
+
             const badge = document.getElementById('badge-erros-desktop');
             if (pendentes > 0) { badge.innerText = pendentes; badge.classList.remove('hidden'); }
             else badge.classList.add('hidden');
 
-            const filtrados = filtroErros === 'todos' ? todosErros : todosErros.filter(e => e.status === filtroErros);
+            const btnLimpar = document.getElementById('btn-limpar-dominados');
+            if (btnLimpar) {
+                if (dominados > 0) btnLimpar.classList.remove('hidden');
+                else btnLimpar.classList.add('hidden');
+            }
+
+            // Select Filtro por Disciplina no Caderno de Erros
+            const selErroDisc = document.getElementById('filtro-erro-disc');
+            const prevErroDisc = selErroDisc ? selErroDisc.value : 'todas';
+            if (selErroDisc) {
+                const discUnicas = [...new Set(todosErros.map(e => e.disciplina).filter(Boolean))].sort();
+                let opts = '<option value="todas">Todas as disciplinas</option>';
+                discUnicas.forEach(d => { opts += `<option value="${d.replace(/"/g, '&quot;')}">${d}</option>`; });
+                selErroDisc.innerHTML = opts;
+                if ([...selErroDisc.options].some(o => o.value === prevErroDisc)) selErroDisc.value = prevErroDisc;
+            }
+            const discErroFiltro = selErroDisc ? selErroDisc.value : 'todas';
+
+            const filtrados = todosErros.filter(e => {
+                const okStatus = filtroErros === 'todos' || e.status === filtroErros;
+                const okDisc = discErroFiltro === 'todas' || e.disciplina === discErroFiltro;
+                return okStatus && okDisc;
+            });
+
+            const mapaCausas = {
+                teoria: { label: 'Teoria', cls: 'bg-sky-50 text-sky-700 border-sky-200' },
+                pegadinha: { label: 'Pegadinha', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+                atencao: { label: 'Atenção', cls: 'bg-purple-50 text-purple-700 border-purple-200' }
+            };
+
             let errosHtml = '';
             filtrados.forEach(e => {
                 const dt = new Date(e.data).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' });
                 const corStatus = e.status === 'dominado'
                     ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                     : (e.status === 'revisado' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-rose-50 text-rose-700 border-rose-200');
+                const tagCausa = e.causa && mapaCausas[e.causa]
+                    ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${mapaCausas[e.causa].cls}">${mapaCausas[e.causa].label}</span>`
+                    : '';
+
                 errosHtml += `
                     <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div class="space-y-1 min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${corStatus}">${e.status}</span>
+                                ${tagCausa}
                                 <span class="text-xs font-bold text-slate-900">${e.disciplina}</span>
                                 <span class="text-xs text-slate-400">&bull; ${e.assunto}</span>
                                 <span class="text-[11px] text-slate-400 tabular-nums">&bull; ${dt}</span>
                             </div>
                             <p class="text-sm text-slate-600">${e.obs}</p>
                         </div>
-                        <div class="flex items-center gap-2 shrink-0">
+                        <div class="flex items-center gap-1.5 shrink-0">
                             <select onchange="mudarStatusErro('${e.id}', this.value)" class="text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none">
                                 <option value="pendente" ${e.status === 'pendente' ? 'selected' : ''}>Pendente</option>
                                 <option value="revisado" ${e.status === 'revisado' ? 'selected' : ''}>Revisado</option>
                                 <option value="dominado" ${e.status === 'dominado' ? 'selected' : ''}>Dominado</option>
                             </select>
-                            <button onclick="excluirErro('${e.id}')" class="p-1.5 text-slate-300 hover:text-rose-500 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            <button onclick="editarErro('${e.id}')" class="p-1.5 text-slate-300 hover:text-slate-700 transition" title="Editar erro"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                            <button onclick="excluirErro('${e.id}')" class="p-1.5 text-slate-300 hover:text-rose-500 transition" title="Excluir erro"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                         </div>
                     </div>
                 `;
